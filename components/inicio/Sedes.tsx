@@ -1,0 +1,156 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
+
+import { sedes, sedesPresenciales, fotoSede, direccionCompleta } from "@/data/sedes";
+import { inicio } from "@/data/contenido";
+
+// Igual que el menú "Ubicaciones" del sitio original: Presenciales y Virtuales.
+// Las 5 de Monterrey aparecen en ambas, por eso Virtuales son 12.
+const filtros = [
+  { valor: "presenciales", texto: "Presenciales", lista: sedesPresenciales },
+  { valor: "virtuales", texto: "Virtuales", lista: sedes },
+] as const;
+
+const GAP = 24; // separación entre tarjetas en px (gap-6)
+
+type Filtro = "presenciales" | "virtuales";
+
+// filtroInicial: en la página de oficinas virtuales empieza en "Virtuales"
+export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicial?: Filtro }) {
+  const [filtro, setFiltro] = useState<Filtro>(filtroInicial);
+  const lista = filtros.find((f) => f.valor === filtro)!.lista;
+
+  // Carrusel: se mueve con las flechas o deslizando con el dedo
+  const pista = useRef<HTMLDivElement>(null);
+  const [vista, setVista] = useState({ desde: 1, hasta: 4 });
+
+  // Calcula qué tarjetas se están viendo para el contador y las flechas
+  const medir = () => {
+    const el = pista.current;
+    if (!el || !el.firstElementChild) return;
+    const paso = (el.firstElementChild as HTMLElement).offsetWidth + GAP;
+    const visibles = Math.max(1, Math.round((el.clientWidth + GAP) / paso));
+    const desde = Math.round(el.scrollLeft / paso) + 1;
+    const hasta = Math.min(desde + visibles - 1, lista.length);
+    // solo actualiza si cambió, para no volver a dibujar de más
+    setVista((v) => (v.desde === desde && v.hasta === hasta ? v : { desde, hasta }));
+  };
+
+  // Vuelve a medir cuando cambia el tamaño de la pantalla
+  useEffect(() => {
+    const el = pista.current;
+    if (!el) return;
+    const obs = new ResizeObserver(medir);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [filtro]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const mover = (dir: number) => {
+    const el = pista.current;
+    if (!el || !el.firstElementChild) return;
+    const paso = (el.firstElementChild as HTMLElement).offsetWidth + GAP;
+    el.scrollBy({ left: dir * paso, behavior: "smooth" });
+  };
+
+  const cambiarFiltro = (valor: Filtro) => {
+    setFiltro(valor);
+    pista.current?.scrollTo({ left: 0 });
+  };
+
+  const alInicio = vista.desde <= 1;
+  const alFinal = vista.hasta >= lista.length;
+
+  return (
+    <section className="bg-ovye-azul-claro">
+      <div className="mx-auto max-w-6xl px-5 py-20">
+        <p className="text-center font-semibold text-ovye-gris">{inicio.ubicaciones.antetitulo}</p>
+        <h2 className="mt-2 text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">
+          {inicio.ubicaciones.titulo}
+        </h2>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {filtros.map((f) => (
+            <button
+              key={f.valor}
+              onClick={() => cambiarFiltro(f.valor)}
+              className={`rounded-lg border px-5 py-2.5 font-medium transition ${
+                filtro === f.valor
+                  ? "border-ovye-azul bg-ovye-azul text-white"
+                  : "border-ovye-gris-claro bg-white text-ovye-negro hover:border-ovye-azul hover:text-ovye-azul"
+              }`}
+            >
+              {f.texto} ({f.lista.length})
+            </button>
+          ))}
+        </div>
+
+        <div className="relative mt-10">
+          {/* Flecha izquierda, a un lado de las tarjetas */}
+          <button
+            onClick={() => mover(-1)}
+            disabled={alInicio}
+            aria-label="Ver ubicaciones anteriores"
+            className="absolute -left-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:-left-7 xl:-left-16"
+          >
+            <ChevronLeft className="size-6" />
+          </button>
+
+          {/* 4 tarjetas a la vista en computadora, 2 en tablet y 1 en celular */}
+          <div
+            ref={pista}
+            onScroll={medir}
+            className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {lista.map((s) => (
+              <article
+                key={s.slug}
+                className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+              >
+                <div className="relative aspect-[4/3]">
+                  <Image src={fotoSede(s)} alt={`Sede ${s.nombre}`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ovye-azul">
+                    {s.ciudad}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-xl font-bold text-ovye-negro">{s.nombre}</h3>
+                  <p className="mt-3 flex gap-2 text-sm text-ovye-gris">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-ovye-azul" />
+                    {direccionCompleta(s)}
+                  </p>
+                  {s.telefono && (
+                    <a href={`tel:+52${s.telefono.replace(/\s/g, "")}`} className="mt-2 flex items-center gap-2 text-sm font-semibold text-ovye-azul">
+                      <Phone className="size-4" /> {s.telefono}
+                    </a>
+                  )}
+                  <Link href={`/sedes/${s.slug}`} className="mt-auto pt-5 font-semibold text-ovye-negro hover:text-ovye-azul">
+                    Ver ubicación →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Flecha derecha */}
+          <button
+            onClick={() => mover(1)}
+            disabled={alFinal}
+            aria-label="Ver más ubicaciones"
+            className="absolute -right-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:-right-7 xl:-right-16"
+          >
+            <ChevronRight className="size-6" />
+          </button>
+        </div>
+
+        {/* Contador */}
+        <p className="mt-8 text-center text-sm text-ovye-gris">
+          {vista.desde}–{vista.hasta} de {lista.length}
+        </p>
+      </div>
+    </section>
+  );
+}

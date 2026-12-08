@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Paleta sacada del sitio actual (Elementor kit) + tonos nuevos */
+@theme {
+  --color-ovye-azul: #395cc7;
+  --color-ovye-azul-oscuro: #2b479d;   /* nuevo: hover de botones */
+  --color-ovye-azul-claro: #eaf0fc;    /* nuevo: fondos suaves */
+  --color-ovye-verde: #6ed34a;
+  --color-ovye-verde-oscuro: #4fae2e;  /* nuevo: verde legible sobre blanco */
+
+  --color-ovye-negro: #111111;
+  --color-ovye-gris: #929191;
+  --color-ovye-gris-claro: #a2a2a2;
+  --color-ovye-fondo: #fbfbfb;
+  --color-ovye-footer: #1f2323;
+}
+
+/* Las fuentes vienen de next/font en layout.tsx */
+@theme inline {
+  --font-titulos: var(--font-jost), sans-serif;
+  --font-texto: var(--font-mulish), sans-serif;
+}
+
+body {
+  background: var(--color-ovye-fondo);
+  color: var(--color-ovye-negro);
+  font-family: var(--font-texto);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-titulos);
+}
+
+/* Entrada suave del texto del carrusel de testimonios */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
