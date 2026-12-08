@@ -111,7 +111,17 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
                 className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
               >
                 <div className="relative aspect-[4/3]">
-                  <Image src={fotoSede(s)} alt={`Sede ${s.nombre}`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  {fotoSede(s) ? (
+                    <Image src={fotoSede(s)!} alt={`Sede ${s.nombre}`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  ) : (
+                    // Sedes de CDMX: solo domicilio, sin foto de oficina
+                    <div className="grid h-full place-items-center bg-gradient-to-br from-ovye-azul to-ovye-azul-oscuro text-white">
+                      <span className="flex flex-col items-center gap-2">
+                        <MapPin className="size-10" strokeWidth={1.5} />
+                        <span className="text-sm font-semibold">Oficina virtual</span>
+                      </span>
+                    </div>
+                  )}
                   <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ovye-azul">
                     {s.ciudad}
                   </span>
@@ -123,7 +133,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
                     {direccionCompleta(s)}
                   </p>
                   {s.telefono && (
-                    <a href={`tel:+52${s.telefono.replace(/\s/g, "")}`} className="mt-2 flex items-center gap-2 text-sm font-semibold text-ovye-azul">
+                    <a href={`tel:+52${s.telefono.replace(/\s/g, "")}`} className="mt-1 flex items-center gap-2 py-1.5 text-sm font-semibold text-ovye-azul">
                       <Phone className="size-4" /> {s.telefono}
                     </a>
                   )}

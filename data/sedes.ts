@@ -165,14 +165,27 @@ export function mapaSede(s: Sede) {
   )}&output=embed`;
 }
 
+// Link para abrir la ruta en Google Maps desde el celular
+export function comoLlegar(s: Sede) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(direccionCompleta(s))}`;
+}
+
+// Servicios que se pueden contratar en cada tipo de sede
+export function serviciosSede(s: Sede) {
+  return s.tipo === "presencial"
+    ? ["Oficinas privadas", "Oficinas virtuales", "Salas de juntas"]
+    : ["Oficinas virtuales"];
+}
+
 export const sedesPresenciales = sedes.filter((s) => s.tipo === "presencial");
 export const sedesCDMX = sedes.filter((s) => s.ciudad === "CDMX");
 
 // Todas sirven para oficina virtual: 5 de Monterrey + 7 de CDMX = 12
 export const sedesOficinaVirtual = sedes;
 
-// Fotos reales que se reparten entre las tarjetas mientras el cliente
-// manda fotos de cada sede
+// Fotos reales que se reparten entre las sedes de Monterrey mientras el
+// cliente manda fotos de cada una. Las de CDMX son solo domicilio de
+// oficina virtual, así que no llevan foto (se muestra el mapa).
 const fotosGenericas = [
   "/img/espacios/recepcion.jpeg",
   "/img/espacios/oficina-privada.jpeg",
@@ -181,9 +194,10 @@ const fotosGenericas = [
   "/img/espacios/espacio-trabajo.jpg",
 ];
 
-export function fotoSede(s: Sede) {
+export function fotoSede(s: Sede): string | null {
   if (s.fotos?.length) return s.fotos[0];
-  return fotosGenericas[sedes.indexOf(s) % fotosGenericas.length];
+  if (s.tipo === "virtual") return null;
+  return fotosGenericas[sedesPresenciales.indexOf(s) % fotosGenericas.length];
 }
 
 export function buscarSede(slug: string) {

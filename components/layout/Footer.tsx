@@ -18,7 +18,7 @@ const ciudades = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ovye-footer text-white/80">
+    <footer className="bg-ovye-footer text-white/90">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {/* Marca y redes (WhatsApp va en Contacto) */}
         <div>
@@ -36,7 +36,7 @@ export default function Footer() {
 
         {/* Espacios */}
         <div>
-          <h3 className="text-lg font-semibold text-white">Espacios</h3>
+          <h2 className="text-lg font-semibold text-white">Espacios</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {espacios.map((e) => (
               <li key={e.slug}>
@@ -48,7 +48,7 @@ export default function Footer() {
 
         {/* Sedes por ciudad */}
         <div>
-          <h3 className="text-lg font-semibold text-white">Sedes</h3>
+          <h2 className="text-lg font-semibold text-white">Sedes</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {ciudades.map((c) => (
               <li key={c.nombre}>
@@ -64,7 +64,7 @@ export default function Footer() {
 
         {/* Contacto */}
         <div>
-          <h3 className="text-lg font-semibold text-white">Contacto</h3>
+          <h2 className="text-lg font-semibold text-white">Contacto</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <a href={linkWhatsApp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-ovye-verde">

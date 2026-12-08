@@ -82,6 +82,8 @@ export const nosotros = {
       "Nuestra visión es ser reconocidos como un centro de negocios líder, destacándonos por proporcionar espacios de trabajo colaborativos y flexibles. Como socio estratégico de las empresas, aspiramos a ser la opción preferida para profesionistas, emprendedores y pymes que buscan un ambiente inspirador para alcanzar sus objetivos de negocio. En Ovye Business Center, trabajamos con pasión y dedicación para contribuir al éxito de nuestros clientes y ser una referencia en el mundo empresarial.",
     ],
   },
+  // Banner final de Nosotros (en el original cambia el título respecto al inicio)
+  cta: "¡Contáctanos Hoy! Impulsa tu Negocio en Ovye Business Center",
   mision:
     "Ser un socio estratégico para las empresas ofreciendo una solución integral de valor agregado que sirva como plataforma a sus actividades de negocios.",
   vision:

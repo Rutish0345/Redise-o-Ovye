@@ -9,12 +9,14 @@ import { sedesPresenciales, sedesCDMX } from "@/data/sedes";
 
 // Formulario que no necesita servidor: al enviar abre WhatsApp
 // con todos los datos ya escritos para el número de Ovye
-export default function FormularioContacto({ servicioInicial = "" }: { servicioInicial?: string }) {
+type Props = { servicioInicial?: string; sedeInicial?: string };
+
+export default function FormularioContacto({ servicioInicial = "", sedeInicial = "" }: Props) {
   const [datos, setDatos] = useState({
     nombre: "",
     telefono: "",
     servicio: servicioInicial,
-    sede: "",
+    sede: sedeInicial,
     mensaje: "",
   });
 

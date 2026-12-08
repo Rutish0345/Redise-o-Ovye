@@ -4,8 +4,9 @@ import Link from "next/link";
 import { inicio } from "@/data/contenido";
 
 // "¡Contáctanos Hoy!" que se repite al final de varias páginas
-export default function BannerContacto() {
-  const { titulo, texto, boton } = inicio.cta;
+// titulo es opcional: Nosotros usa uno distinto al del inicio
+export default function BannerContacto({ titulo = inicio.cta.titulo }: { titulo?: string }) {
+  const { texto, boton } = inicio.cta;
 
   return (
     <section className="relative isolate overflow-hidden">

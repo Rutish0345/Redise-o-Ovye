@@ -36,7 +36,7 @@ export default function PaginaEspacio({ params }: PageProps<"/espacios/[slug]">)
 // Lo que se ve el instante en que carga (casi no se alcanza a notar)
 function Cargando() {
   return (
-    <div className="mx-auto max-w-6xl animate-pulse px-5 pt-12 pb-16">
+    <div className="mx-auto min-h-svh max-w-6xl animate-pulse px-5 pt-12 pb-16">
       <div className="h-4 w-40 rounded bg-black/10" />
       <div className="mt-6 h-12 w-2/3 rounded bg-black/10" />
       <div className="mt-10 aspect-[16/7] rounded-3xl bg-black/10" />

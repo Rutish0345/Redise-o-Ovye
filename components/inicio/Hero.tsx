@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/55 to-black/75" />
 
       <div className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-5 pt-24 pb-16 text-center text-white">
-        <p className="font-semibold uppercase tracking-[0.2em] text-white/80">{antetitulo}</p>
+        <p className="font-semibold uppercase tracking-[0.2em] text-white/90">{antetitulo}</p>
 
         <h1 className="mt-4 text-5xl font-bold uppercase leading-none sm:text-7xl">
           {titulo}
@@ -50,7 +50,7 @@ export default function Hero() {
               </span>
               <span>
                 <span className="block font-titulos text-xl font-semibold">{t.titulo}</span>
-                <span className="mt-1 block text-sm text-white/80">{t.texto}</span>
+                <span className="mt-1 block text-sm text-white/90">{t.texto}</span>
               </span>
             </Link>
           );

@@ -7,9 +7,11 @@
   --color-ovye-azul-claro: #eaf0fc;    /* nuevo: fondos suaves */
   --color-ovye-verde: #6ed34a;
   --color-ovye-verde-oscuro: #4fae2e;  /* nuevo: verde legible sobre blanco */
+  --color-ovye-verde-claro: #c8f5b4;   /* nuevo: verde legible sobre el azul */
 
   --color-ovye-negro: #111111;
-  --color-ovye-gris: #929191;
+  /* el gris original (#929191) no daba el contraste mínimo para leerse bien */
+  --color-ovye-gris: #6b6a6a;
   --color-ovye-gris-claro: #a2a2a2;
   --color-ovye-fondo: #fbfbfb;
   --color-ovye-footer: #1f2323;

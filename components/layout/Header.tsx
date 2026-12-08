@@ -29,7 +29,7 @@ export default function Header() {
               <button
                 onClick={() => setTelefonos(!telefonos)}
                 onBlur={() => setTimeout(() => setTelefonos(false), 150)}
-                className="flex items-center gap-1.5 font-semibold uppercase tracking-wide text-ovye-verde"
+                className="flex items-center gap-1.5 font-semibold uppercase tracking-wide text-ovye-verde-claro"
               >
                 <Phone className="size-4" />
                 Llámanos
