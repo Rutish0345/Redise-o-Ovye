@@ -38,3 +38,38 @@ h1, h2, h3, h4 {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Aparición al hacer scroll (ver components/layout/AnimarAlScroll.tsx).
+   Solo se activa con la clase "animar", así sin JavaScript todo se ve normal. */
+.animar [data-aparecer]:not(.visible),
+.animar [data-aparecer-grupo]:not(.visible) > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-aparecer],
+[data-aparecer-grupo] > * {
+  /* translate, sombra y bordes también, para que el hover de las tarjetas siga suave */
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out, translate 0.3s, box-shadow 0.3s,
+    border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+
+/* Tarjetas en cascada: cada una sale un poquito después de la anterior */
+[data-aparecer-grupo] > :nth-child(2) { transition-delay: 0.08s; }
+[data-aparecer-grupo] > :nth-child(3) { transition-delay: 0.16s; }
+[data-aparecer-grupo] > :nth-child(4) { transition-delay: 0.24s; }
+[data-aparecer-grupo] > :nth-child(5) { transition-delay: 0.32s; }
+[data-aparecer-grupo] > :nth-child(6) { transition-delay: 0.4s; }
+
+/* El retraso solo sirve para la entrada; después el hover responde al instante */
+[data-aparecer-grupo].visible > * {
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar [data-aparecer]:not(.visible),
+  .animar [data-aparecer-grupo]:not(.visible) > * {
+    opacity: 1;
+    transform: none;
+  }
+}

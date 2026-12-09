@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+cd import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 

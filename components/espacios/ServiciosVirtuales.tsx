@@ -11,7 +11,7 @@ export default function ServiciosVirtuales({ masBeneficios }: { masBeneficios: s
     <section className="mx-auto max-w-6xl px-5 pb-20">
       <h2 className="text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">Beneficios</h2>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-5">
+      <div data-aparecer-grupo className="mt-10 grid gap-6 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-3">
           {serviciosVirtuales.map((s, i) => {
             const Icono = iconos[i];

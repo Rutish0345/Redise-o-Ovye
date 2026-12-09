@@ -11,7 +11,7 @@ type Props = {
 // Si no hay lista, el texto ocupa todo el ancho.
 export default function Descripcion({ titulo, parrafos, tituloLista, lista }: Props) {
   return (
-    <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 lg:grid-cols-5">
+    <section data-aparecer-grupo className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 lg:grid-cols-5">
       <div className={lista ? "lg:col-span-3" : "lg:col-span-5 lg:max-w-4xl"}>
         <h2 className="text-3xl font-bold uppercase leading-tight text-ovye-azul sm:text-4xl">{titulo}</h2>
         <div className="mt-6 space-y-4 text-lg leading-relaxed text-ovye-gris">

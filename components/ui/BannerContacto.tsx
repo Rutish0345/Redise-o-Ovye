@@ -13,7 +13,7 @@ export default function BannerContacto({ titulo = inicio.cta.titulo }: { titulo?
       <Image src="/img/espacios/sala-de-juntas.jpeg" alt="" fill sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-ovye-azul/85" />
 
-      <div className="mx-auto max-w-3xl px-5 py-20 text-center text-white">
+      <div data-aparecer className="mx-auto max-w-3xl px-5 py-20 text-center text-white">
         <h2 className="text-3xl font-bold uppercase leading-tight sm:text-4xl">{titulo}</h2>
         <p className="mt-4 text-lg text-white/85">{texto}</p>
         <Link href="/contacto" className="mt-8 inline-block rounded-lg bg-white px-8 py-3.5 font-semibold text-ovye-azul transition hover:bg-ovye-verde hover:text-white">

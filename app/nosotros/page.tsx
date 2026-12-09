@@ -50,7 +50,7 @@ export default function PaginaNosotros() {
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div data-aparecer-grupo className="space-y-6">
             {[
               { Icono: Target, nombre: "Misión", texto: mision },
               { Icono: Eye, nombre: "Visión", texto: vision },

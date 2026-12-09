@@ -10,11 +10,11 @@ export default function Galeria() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20">
-      <h2 className="mx-auto max-w-3xl text-center text-3xl font-bold uppercase leading-tight text-ovye-azul sm:text-4xl">
+      <h2 data-aparecer className="mx-auto max-w-3xl text-center text-3xl font-bold uppercase leading-tight text-ovye-azul sm:text-4xl">
         {titulo}
       </h2>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-aparecer-grupo className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {fotos.map((f) => (
           <figure
             key={f.titulo}

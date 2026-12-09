@@ -6,9 +6,9 @@ import { testimonios } from "@/data/contenido";
 export default function Testimonios() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20">
-      <h2 className="text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">Testimonios</h2>
+      <h2 data-aparecer className="text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">Testimonios</h2>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      <div data-aparecer-grupo className="mt-12 grid gap-6 md:grid-cols-3">
         {testimonios.map((t) => (
           <figure
             key={t.nombre}

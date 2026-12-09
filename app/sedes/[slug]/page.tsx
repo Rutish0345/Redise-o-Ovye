@@ -145,7 +145,7 @@ async function ContenidoSede({ params }: { params: PageProps<"/sedes/[slug]">["p
 
       {/* Formulario con la sede ya elegida */}
       <section className="bg-ovye-azul text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
+        <div data-aparecer-grupo className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
           <div>
             <p className="font-semibold text-white/90">Contáctanos</p>
             <h2 className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-4xl">

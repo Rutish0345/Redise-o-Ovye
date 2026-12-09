@@ -68,7 +68,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
     <section className="bg-ovye-azul-claro">
       <div className="mx-auto max-w-6xl px-5 py-20">
         <p className="text-center font-semibold text-ovye-gris">{inicio.ubicaciones.antetitulo}</p>
-        <h2 className="mt-2 text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">
+        <h2 data-aparecer className="mt-2 text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">
           {inicio.ubicaciones.titulo}
         </h2>
 
@@ -88,7 +88,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           ))}
         </div>
 
-        <div className="relative mt-10">
+        <div data-aparecer className="relative mt-10">
           {/* Flecha izquierda, a un lado de las tarjetas */}
           <button
             onClick={() => mover(-1)}

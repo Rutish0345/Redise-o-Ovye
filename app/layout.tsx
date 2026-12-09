@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BotonWhatsApp from "@/components/layout/BotonWhatsApp";
+import AnimarAlScroll from "@/components/layout/AnimarAlScroll";
 
 const jost = Jost({ variable: "--font-jost", subsets: ["latin"] });
 const mulish = Mulish({ variable: "--font-mulish", subsets: ["latin"] });
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <BotonWhatsApp />
+        <AnimarAlScroll />
       </body>
     </html>
   );
