@@ -7,7 +7,7 @@ export default function Comodidad() {
   const { antetitulo, titulo, parrafos, imagen } = inicio.comodidad;
 
   return (
-    <section id="comodidad" data-aparecer-grupo className="mx-auto grid max-w-6xl scroll-mt-32 items-center gap-12 px-5 py-20 lg:grid-cols-2">
+    <section id="comodidad" data-aparecer-grupo suppressHydrationWarning className="mx-auto grid max-w-6xl scroll-mt-32 items-center gap-12 px-5 py-20 lg:grid-cols-2">
       <div>
         <p className="font-semibold text-ovye-gris">{antetitulo}</p>
         <h2 className="mt-2 text-3xl font-bold uppercase leading-tight text-ovye-azul sm:text-4xl">{titulo}</h2>

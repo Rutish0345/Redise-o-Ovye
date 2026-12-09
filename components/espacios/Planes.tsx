@@ -36,7 +36,7 @@ export default function Planes() {
           Nuestros planes de Oficinas Virtuales
         </h2>
 
-        <div data-aparecer-grupo className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-aparecer-grupo suppressHydrationWarning className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {planes.map((p, i) => (
             <button
               key={p.nombre}

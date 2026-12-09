@@ -108,7 +108,7 @@ export default function DirectorioSedes() {
               href={`/sedes/${elegida.slug}`}
               className="inline-flex items-center gap-2 rounded-lg bg-ovye-azul px-5 py-2.5 font-semibold text-white transition hover:bg-ovye-azul-oscuro"
             >
-              Ver ubicación <ArrowRight className="size-4" />
+              Más información <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>

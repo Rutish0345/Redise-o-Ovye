@@ -55,7 +55,7 @@ export default function Footer() {
                 <Link href={c.href} className="flex items-center gap-2 hover:text-ovye-verde">
                   <MapPin className="size-4 shrink-0" />
                   {c.nombre}
-                  <span className="text-white/50">({c.total})</span>
+                  <span className="text-white/70">({c.total})</span>
                 </Link>
               </li>
             ))}
@@ -87,7 +87,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-center text-xs text-white/50">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-center text-xs text-white/70">
           © {ANIO} {sitio.nombre}. Todos los derechos reservados.
         </p>
       </div>

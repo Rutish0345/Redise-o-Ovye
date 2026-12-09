@@ -15,7 +15,9 @@ const filtros = [
   { valor: "virtuales", texto: "Virtuales", lista: sedes },
 ] as const;
 
-const GAP = 24; // separación entre tarjetas en px (gap-6)
+
+// Separación real entre tarjetas (gap-6 está en rem y crece en pantallas grandes)
+const separacion = (el: HTMLElement) => parseFloat(getComputedStyle(el).columnGap) || 0;
 
 type Filtro = "presenciales" | "virtuales";
 
@@ -32,8 +34,9 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
   const medir = () => {
     const el = pista.current;
     if (!el || !el.firstElementChild) return;
-    const paso = (el.firstElementChild as HTMLElement).offsetWidth + GAP;
-    const visibles = Math.max(1, Math.round((el.clientWidth + GAP) / paso));
+    const gap = separacion(el);
+    const paso = (el.firstElementChild as HTMLElement).offsetWidth + gap;
+    const visibles = Math.max(1, Math.round((el.clientWidth + gap) / paso));
     const desde = Math.round(el.scrollLeft / paso) + 1;
     const hasta = Math.min(desde + visibles - 1, lista.length);
     // solo actualiza si cambió, para no volver a dibujar de más
@@ -52,7 +55,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
   const mover = (dir: number) => {
     const el = pista.current;
     if (!el || !el.firstElementChild) return;
-    const paso = (el.firstElementChild as HTMLElement).offsetWidth + GAP;
+    const paso = (el.firstElementChild as HTMLElement).offsetWidth + separacion(el);
     el.scrollBy({ left: dir * paso, behavior: "smooth" });
   };
 
@@ -68,7 +71,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
     <section className="bg-ovye-azul-claro">
       <div className="mx-auto max-w-6xl px-5 py-20">
         <p className="text-center font-semibold text-ovye-gris">{inicio.ubicaciones.antetitulo}</p>
-        <h2 data-aparecer className="mt-2 text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">
+        <h2 data-aparecer suppressHydrationWarning className="mt-2 text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">
           {inicio.ubicaciones.titulo}
         </h2>
 
@@ -88,18 +91,18 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           ))}
         </div>
 
-        <div data-aparecer className="relative mt-10">
+        <div data-aparecer suppressHydrationWarning className="relative mt-10">
           {/* Flecha izquierda, a un lado de las tarjetas */}
           <button
             onClick={() => mover(-1)}
             disabled={alInicio}
             aria-label="Ver ubicaciones anteriores"
-            className="absolute -left-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:-left-7 xl:-left-16"
+            className="absolute -left-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 xl:-left-16"
           >
             <ChevronLeft className="size-6" />
           </button>
 
-          {/* 4 tarjetas a la vista en computadora, 2 en tablet y 1 en celular */}
+          {/* 5 tarjetas a la vista en monitores grandes, 4 en computadora, 2 en tablet y 1 en celular */}
           <div
             ref={pista}
             onScroll={medir}
@@ -108,11 +111,11 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
             {lista.map((s) => (
               <article
                 key={s.slug}
-                className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+                className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] 3xl:w-[calc((100%-6rem)/5)]"
               >
                 <div className="relative aspect-[4/3]">
                   {fotoSede(s) ? (
-                    <Image src={fotoSede(s)!} alt={`Sede ${s.nombre}`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    <Image src={fotoSede(s)!} alt={`Sede ${s.nombre}`} fill sizes="(min-width: 2560px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   ) : (
                     // Sedes de CDMX: solo domicilio, sin foto de oficina
                     <div className="grid h-full place-items-center bg-gradient-to-br from-ovye-azul to-ovye-azul-oscuro text-white">
@@ -150,7 +153,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
             onClick={() => mover(1)}
             disabled={alFinal}
             aria-label="Ver más ubicaciones"
-            className="absolute -right-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 lg:-right-7 xl:-right-16"
+            className="absolute -right-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 xl:-right-16"
           >
             <ChevronRight className="size-6" />
           </button>

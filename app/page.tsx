@@ -6,11 +6,16 @@ import Beneficios from "@/components/inicio/Beneficios";
 import Sedes from "@/components/inicio/Sedes";
 import BannerContacto from "@/components/ui/BannerContacto";
 import { inicio } from "@/data/contenido";
+import { DatosEmpresa } from "@/components/seo/DatosEstructurados";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Mismo orden de secciones que el inicio del sitio actual
 export default function Inicio() {
   return (
     <>
+      <DatosEmpresa />
       <Hero />
       <Comodidad />
       <Galeria />

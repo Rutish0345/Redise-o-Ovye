@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Queremos estar en contacto contigo",
   description:
     "Escríbenos o llámanos para conocer nuestras oficinas privadas, oficinas virtuales y salas de juntas en Monterrey y la Ciudad de México.",
+  alternates: { canonical: "/contacto" },
 };
 
 export default function PaginaContacto() {

@@ -15,6 +15,7 @@ import {
   serviciosSede,
 } from "@/data/sedes";
 import FormularioContacto from "@/components/ui/FormularioContacto";
+import { DatosSede } from "@/components/seo/DatosEstructurados";
 
 // Una sola plantilla para las 12 sedes
 export function generateStaticParams() {
@@ -25,7 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/sedes/[slug]">): 
   const { slug } = await params;
   const sede = buscarSede(slug);
   if (!sede) return {};
-  return { title: `Sede ${sede.nombre}`, description: `Ovye Business Center ${sede.nombre}: ${direccionCompleta(sede)}.` };
+  return {
+    title: `Sede ${sede.nombre}`,
+    description: `Ovye Business Center ${sede.nombre}: ${direccionCompleta(sede)}.`,
+    alternates: { canonical: `/sedes/${slug}` },
+  };
 }
 
 // params se lee dentro de Suspense para que la navegación sea instantánea
@@ -55,6 +60,7 @@ async function ContenidoSede({ params }: { params: PageProps<"/sedes/[slug]">["p
 
   return (
     <>
+      <DatosSede sede={sede} />
       {/* Encabezado */}
       <section className="mx-auto max-w-6xl px-5 pt-12 pb-10">
         <nav aria-label="Ruta" className="flex flex-wrap items-center gap-1 text-sm text-ovye-gris">
@@ -145,7 +151,7 @@ async function ContenidoSede({ params }: { params: PageProps<"/sedes/[slug]">["p
 
       {/* Formulario con la sede ya elegida */}
       <section className="bg-ovye-azul text-white">
-        <div data-aparecer-grupo className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
+        <div data-aparecer-grupo suppressHydrationWarning className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
           <div>
             <p className="font-semibold text-white/90">Contáctanos</p>
             <h2 className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-4xl">

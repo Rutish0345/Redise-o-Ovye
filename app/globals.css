@@ -6,24 +6,54 @@
   --color-ovye-azul-oscuro: #2b479d;   /* nuevo: hover de botones */
   --color-ovye-azul-claro: #eaf0fc;    /* nuevo: fondos suaves */
   --color-ovye-verde: #6ed34a;
-  --color-ovye-verde-oscuro: #4fae2e;  /* nuevo: verde legible sobre blanco */
+  --color-ovye-verde-oscuro: #33771c;  /* nuevo: verde legible sobre blanco y azul claro */
   --color-ovye-verde-claro: #c8f5b4;   /* nuevo: verde legible sobre el azul */
 
   --color-ovye-negro: #111111;
-  /* el gris original (#929191) no daba el contraste mínimo para leerse bien */
-  --color-ovye-gris: #6b6a6a;
+  /* el gris original (#929191) era muy claro para leerse bien;
+     este es más oscuro para que los párrafos se lean sin esfuerzo */
+  --color-ovye-gris: #4f4f4f;
   --color-ovye-gris-claro: #a2a2a2;
   --color-ovye-fondo: #fbfbfb;
   --color-ovye-footer: #1f2323;
+
+  /* Tamaños chicos un poco más grandes que los de Tailwind para que se lean bien
+     (xs: 12 → 13 px, sm: 14 → 15 px) */
+  /* Tamaños mínimos: ningún texto queda por debajo de 14 px */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.3rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
+
+  /* Ancho del contenido: 72rem o el 88 % de la pantalla, lo que sea mayor.
+     En laptop casi no cambia; en monitores grandes el contenido se extiende
+     a lo ancho en lugar de quedarse en una franja al centro. */
+  --container-6xl: max(72rem, 88vw);
+
+  /* Punto extra para monitores 2K y más anchos (2560 px):
+     ahí las tarjetas se acomodan en más columnas */
+  --breakpoint-3xl: 160rem;
 }
 
-/* Las fuentes vienen de next/font en layout.tsx */
+/* Fuentes: Jost en títulos (como el sitio original) e Inter en los párrafos.
+   Se cargan en app/layout.tsx con next/font */
 @theme inline {
-  --font-titulos: var(--font-jost), sans-serif;
-  --font-texto: var(--font-mulish), sans-serif;
+  --font-titulos: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-texto: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Todo el sitio usa rem, así que al subir el tamaño base en pantallas grandes
+   crecen juntos la letra, los espacios y el ancho del contenido.
+   Crece de forma continua con el ancho de la pantalla, sin saltos:
+   hasta 1280 px de ancho → 16 px (celular, tablet, laptop)
+   1920 (Full HD) → ≈ 20 px · 2560 (2K) → ≈ 23 px · 3840 (4K) → 30 px (tope)
+   Usa rem en lugar de px para respetar si la persona agrandó la letra en su navegador. */
+html {
+  font-size: clamp(1rem, 0.55vw + 0.5625rem, 1.875rem);
 }
 
 body {
+  line-height: 1.65;
   background: var(--color-ovye-fondo);
   color: var(--color-ovye-negro);
   font-family: var(--font-texto);
@@ -41,8 +71,8 @@ h1, h2, h3, h4 {
 
 /* Aparición al hacer scroll (ver components/layout/AnimarAlScroll.tsx).
    Solo se activa con la clase "animar", así sin JavaScript todo se ve normal. */
-.animar [data-aparecer]:not(.visible),
-.animar [data-aparecer-grupo]:not(.visible) > * {
+.animar [data-aparecer]:not([data-visible]),
+.animar [data-aparecer-grupo]:not([data-visible]) > * {
   opacity: 0;
   transform: translateY(24px);
 }
@@ -62,13 +92,13 @@ h1, h2, h3, h4 {
 [data-aparecer-grupo] > :nth-child(6) { transition-delay: 0.4s; }
 
 /* El retraso solo sirve para la entrada; después el hover responde al instante */
-[data-aparecer-grupo].visible > * {
+[data-aparecer-grupo][data-visible] > * {
   transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animar [data-aparecer]:not(.visible),
-  .animar [data-aparecer-grupo]:not(.visible) > * {
+  .animar [data-aparecer]:not([data-visible]),
+  .animar [data-aparecer-grupo]:not([data-visible]) > * {
     opacity: 1;
     transform: none;
   }

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Nosotros",
   description:
     "Ovye Business Center: centro de negocios con oficinas virtuales, coworking y salas de reuniones. Conoce nuestra misión y visión.",
+  alternates: { canonical: "/nosotros" },
 };
 
 export default function PaginaNosotros() {
@@ -50,7 +51,7 @@ export default function PaginaNosotros() {
             </div>
           </div>
 
-          <div data-aparecer-grupo className="space-y-6">
+          <div data-aparecer-grupo suppressHydrationWarning className="space-y-6">
             {[
               { Icono: Target, nombre: "Misión", texto: mision },
               { Icono: Eye, nombre: "Visión", texto: vision },

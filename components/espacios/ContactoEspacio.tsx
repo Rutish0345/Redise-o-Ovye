@@ -6,7 +6,7 @@ type Props = { titulo: string; servicio: string };
 export default function ContactoEspacio({ titulo, servicio }: Props) {
   return (
     <section className="bg-ovye-azul text-white">
-      <div data-aparecer-grupo className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
+      <div data-aparecer-grupo suppressHydrationWarning className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
         <div>
           <p className="font-semibold text-white/90">Contáctanos</p>
           <h2 className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-4xl">{titulo}</h2>

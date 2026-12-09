@@ -11,7 +11,7 @@ export default function RecursosCompactos({ titulo }: { titulo: string }) {
     <section className="border-y border-black/5 bg-white">
       <div className="mx-auto max-w-6xl px-5 py-14">
         <h2 className="text-center text-2xl font-bold uppercase text-ovye-azul sm:text-3xl">{titulo}</h2>
-        <ul data-aparecer-grupo className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <ul data-aparecer-grupo suppressHydrationWarning className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
           {beneficios.map((b) => {
             const Icono = iconos[b.icono];
             return (

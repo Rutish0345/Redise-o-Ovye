@@ -20,7 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/espacios/[slug]">
   const { slug } = await params;
   const espacio = buscarEspacio(slug);
   if (!espacio) return {};
-  return { title: espacio.nombre, description: espacio.resumen };
+  return {
+    title: espacio.nombre,
+    description: espacio.resumen,
+    alternates: { canonical: `/espacios/${slug}` },
+    openGraph: { images: [{ url: espacio.imagenes[0], alt: espacio.nombre }] },
+  };
 }
 
 // La página no lee params directamente: lo hace el contenido dentro de Suspense,

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Ubicaciones",
   description:
     "Sedes de Ovye Business Center: 5 en Monterrey y San Pedro Garza García, y 7 ubicaciones para oficina virtual en la Ciudad de México.",
+  alternates: { canonical: "/sedes" },
 };
 
 export default function PaginaSedes() {
