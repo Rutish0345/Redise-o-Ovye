@@ -2,10 +2,16 @@ import Link from "next/link";
 import { MapPinOff } from "lucide-react";
 
 import { espacios } from "@/data/espacios";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
-// Página para direcciones que no existen
+// Página para direcciones que no existen.
+// Vive fuera de (sitio), así que agrega el encabezado y el pie por su cuenta
 export default function NoEncontrada() {
   return (
+    <>
+      <Header />
+      <main className="flex-1">
     <section className="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center">
       <span className="grid size-20 place-items-center rounded-3xl bg-ovye-azul-claro text-ovye-azul">
         <MapPinOff className="size-10" strokeWidth={1.5} />
@@ -28,5 +34,8 @@ export default function NoEncontrada() {
         ))}
       </div>
     </section>
+      </main>
+      <Footer />
+    </>
   );
 }
