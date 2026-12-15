@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 
 import { sitio, linkWhatsApp } from "@/data/sitio";
+import { legal, PENDIENTE } from "@/data/legal";
 import { espacios } from "@/data/espacios";
 import { sedesPresenciales, sedesCDMX } from "@/data/sedes";
 import { IconoFacebook, IconoInstagram, IconoWhatsApp } from "@/components/ui/IconosRedes";
@@ -87,9 +88,15 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-center text-xs text-white/70">
-          © {ANIO} {sitio.nombre}. Todos los derechos reservados.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-white/70 sm:flex-row">
+          <p>
+            © {ANIO} {sitio.nombre}
+            {legal.razonSocial !== PENDIENTE && ` · ${legal.razonSocial}`}. Todos los derechos reservados.
+          </p>
+          <Link href="/aviso-de-privacidad" className="inline-block py-2 underline hover:text-white">
+            Aviso de privacidad
+          </Link>
+        </div>
       </div>
     </footer>
   );

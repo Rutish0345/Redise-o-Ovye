@@ -9,6 +9,10 @@ const redirecciones = [
   { source: "/salas-de-juntas", destination: "/espacios/salas-de-juntas" },
   { source: "/blog", destination: "/" },
 
+  // Nombres comunes con los que la gente busca el aviso
+  { source: "/privacidad", destination: "/aviso-de-privacidad" },
+  { source: "/politica-de-privacidad", destination: "/aviso-de-privacidad" },
+
   // Sedes de Monterrey
   { source: "/ubicaciones/valle-campestre", destination: "/sedes/valle-campestre" },
   { source: "/ubicaciones/obispado", destination: "/sedes/obispado" },
