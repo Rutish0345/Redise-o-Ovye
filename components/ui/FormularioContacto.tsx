@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Send } from "lucide-react";
 
 import { sitio } from "@/data/sitio";
@@ -98,6 +99,16 @@ export default function FormularioContacto({ servicioInicial = "", sedeInicial =
       <button type="submit" className="flex items-center justify-center gap-2 rounded-lg bg-ovye-azul px-6 py-3.5 font-semibold text-white transition hover:bg-ovye-azul-oscuro sm:col-span-2">
         <Send className="size-4" /> Enviar por WhatsApp
       </button>
+
+      {/* Aviso de privacidad simplificado (art. 16 de la ley de datos personales) */}
+      <p className="text-xs leading-relaxed text-ovye-gris sm:col-span-2">
+        {sitio.nombre} usará tu nombre y teléfono solo para responder tu solicitud. Consulta cómo limitar su uso y
+        tus derechos en el{" "}
+        <Link href="/aviso-de-privacidad" className="font-semibold text-ovye-azul underline">
+          aviso de privacidad
+        </Link>
+        .
+      </p>
     </form>
   );
 }

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { ruta: "/nosotros", prioridad: 0.6 },
     { ruta: "/sedes", prioridad: 0.8 },
     { ruta: "/contacto", prioridad: 0.7 },
+    { ruta: "/aviso-de-privacidad", prioridad: 0.2 },
     ...espacios.map((e) => ({ ruta: `/espacios/${e.slug}`, prioridad: 0.9 })),
     ...sedes.map((s) => ({ ruta: `/sedes/${s.slug}`, prioridad: 0.6 })),
   ];
