@@ -7,7 +7,8 @@ export const sitio = {
     "Descubre el lujo de tener una oficina lista para usar en Ovye Business Center.",
 
   whatsapp: {
-    numero: "5218140053887",
+    // formato actual de wa.me: 52 + 10 dígitos (sin el "1" que se usaba antes)
+    numero: "528140053887",
     mostrar: "81 4005 3887",
     mensaje: "¡Hola! Quisiera recibir más información",
   },
