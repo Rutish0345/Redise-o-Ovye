@@ -71,7 +71,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
     <section className="bg-ovye-azul-claro">
       <div className="mx-auto max-w-6xl px-5 py-20">
         <p className="text-center font-semibold text-ovye-gris">{inicio.ubicaciones.antetitulo}</p>
-        <h2 data-aparecer suppressHydrationWarning className="mt-2 text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">
+        <h2 data-aparecer suppressHydrationWarning className="mt-2 text-center text-3xl font-bold text-ovye-azul sm:text-5xl">
           {inicio.ubicaciones.titulo}
         </h2>
 
@@ -93,12 +93,12 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           ))}
         </div>
 
-        <div data-aparecer suppressHydrationWarning role="region" aria-roledescription="carrusel" aria-label="Ubicaciones" className="relative mt-10">
+        <div data-aparecer suppressHydrationWarning role="region" aria-roledescription="carrusel" aria-label="Sedes" className="relative mt-10">
           {/* Flecha izquierda, a un lado de las tarjetas */}
           <button
             onClick={() => mover(-1)}
             disabled={alInicio}
-            aria-label="Ver ubicaciones anteriores"
+            aria-label="Ver sedes anteriores"
             className="absolute -left-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 xl:-left-16"
           >
             <ChevronLeft className="size-6" />
@@ -145,7 +145,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
                     </a>
                   )}
                   <Link href={`/sedes/${s.slug}`} className="mt-auto pt-5 font-semibold text-ovye-negro hover:text-ovye-azul">
-                    Ver ubicación<span className="sr-only"> de la sede {s.nombre}</span> <span aria-hidden="true">→</span>
+                    Ver sede<span className="sr-only"> {s.nombre}</span> <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </article>
@@ -156,7 +156,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           <button
             onClick={() => mover(1)}
             disabled={alFinal}
-            aria-label="Ver más ubicaciones"
+            aria-label="Ver más sedes"
             className="absolute -right-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ovye-azul shadow-lg ring-1 ring-black/5 transition hover:bg-ovye-azul hover:text-white disabled:pointer-events-none disabled:opacity-0 xl:-right-16"
           >
             <ChevronRight className="size-6" />

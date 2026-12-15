@@ -53,7 +53,7 @@ export default async function PaginaSede({ params }: PageProps<"/sedes/[slug]">)
         <nav aria-label="Ruta" className="flex flex-wrap items-center gap-1 text-sm text-ovye-gris">
           <Link href="/" className="hover:text-ovye-azul">Inicio</Link>
           <ChevronRight className="size-4" />
-          <Link href={`/sedes#${sede.ciudad === "CDMX" ? "cdmx" : "monterrey"}`} className="hover:text-ovye-azul">Ubicaciones</Link>
+          <Link href={`/sedes#${sede.ciudad === "CDMX" ? "cdmx" : "monterrey"}`} className="hover:text-ovye-azul">Sedes</Link>
           <ChevronRight className="size-4" />
           <span className="text-ovye-negro">{sede.nombre}</span>
         </nav>
@@ -61,7 +61,7 @@ export default async function PaginaSede({ params }: PageProps<"/sedes/[slug]">)
         <span className="mt-6 inline-block rounded-full bg-ovye-azul-claro px-3 py-1 text-sm font-semibold text-ovye-azul">
           {sede.ciudad === "CDMX" ? "Ciudad de México" : "Monterrey"}
         </span>
-        <h1 className="mt-3 text-4xl font-bold uppercase text-ovye-azul sm:text-6xl">{sede.nombre}</h1>
+        <h1 className="mt-3 text-4xl font-bold text-ovye-azul sm:text-6xl">{sede.nombre}</h1>
       </section>
 
       {/* Foto + datos */}
@@ -141,7 +141,7 @@ export default async function PaginaSede({ params }: PageProps<"/sedes/[slug]">)
         <div data-aparecer-grupo suppressHydrationWarning className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
           <div>
             <p className="font-semibold text-white/90">Contáctanos</p>
-            <h2 className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">
               ¿Quieres más información de la sede {sede.nombre}?
             </h2>
           </div>

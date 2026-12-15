@@ -20,7 +20,7 @@ export default function Encabezado({ nombre, resumen, imagenes }: Props) {
         <span className="text-ovye-negro">{nombre}</span>
       </nav>
 
-      <h1 className="mt-4 text-4xl font-bold uppercase text-ovye-azul sm:text-6xl">{nombre}</h1>
+      <h1 className="mt-4 text-4xl font-bold text-ovye-azul sm:text-6xl">{nombre}</h1>
       <p className="mt-4 max-w-2xl text-lg text-ovye-gris">{resumen}</p>
 
       {/* Una foto grande y dos chicas, como en el sitio original */}

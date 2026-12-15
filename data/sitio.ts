@@ -4,7 +4,7 @@ export const sitio = {
   nombre: "Ovye Business Center",
   eslogan: "Un espacio para crecer",
   descripcionCorta:
-    "Descubre el lujo de tener una oficina lista para usar en Ovye Business Center.",
+    "Oficinas, domicilio fiscal y salas de juntas en Monterrey y la Ciudad de México.",
 
   whatsapp: {
     // formato actual de wa.me: 52 + 10 dígitos (sin el "1" que se usaba antes)

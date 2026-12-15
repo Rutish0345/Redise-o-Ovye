@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     template: "%s | Ovye Business Center",
   },
   description:
-    "Centro de negocios en Monterrey con oficinas privadas, oficinas virtuales, salas de juntas y coworking. Domicilio fiscal y comercial también en CDMX.",
+    "Centro de negocios en Monterrey con oficinas privadas, oficinas virtuales, salas de juntas y área común. Domicilio fiscal y comercial también en CDMX.",
   keywords: [
     "oficinas virtuales Monterrey",
     "oficinas privadas Monterrey",
     "renta de salas de juntas",
-    "coworking Monterrey",
+    "centro de negocios Monterrey",
     "domicilio fiscal CDMX",
     "centro de negocios San Pedro Garza García",
   ],

@@ -8,12 +8,12 @@ import { sitio } from "@/data/sitio";
 
 // El botón de cada plan abre WhatsApp con el nombre del plan ya escrito
 function linkPlan(plan: string) {
-  const mensaje = `¡Hola! Quisiera recibir información del plan ${plan}`;
+  const mensaje = `¡Hola! Quisiera recibir información del ${plan} de oficina virtual`;
   return `https://wa.me/${sitio.whatsapp.numero}?text=${encodeURIComponent(mensaje)}`;
 }
 
-// Quita "Oficina Virtual" para las tarjetas y pestañas: "Básico", "Pro"...
-const corto = (nombre: string) => nombre.replace("Oficina Virtual ", "");
+// Quita "Plan" para las tarjetas y pestañas: "Básico", "Pro"...
+const corto = (nombre: string) => nombre.replace("Plan ", "");
 
 // Tarjetas cortas de cada plan; al dar clic se abre una ventana
 // con todos sus servicios y pestañas arriba para pasar a los otros planes
@@ -32,8 +32,8 @@ export default function Planes() {
   return (
     <section className="bg-ovye-azul-claro">
       <div className="mx-auto max-w-6xl px-5 py-20">
-        <h2 className="text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">
-          Nuestros planes de Oficinas Virtuales
+        <h2 className="text-center text-3xl font-bold text-ovye-azul sm:text-5xl">
+          Planes de oficina virtual
         </h2>
 
         <div data-aparecer-grupo suppressHydrationWarning className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

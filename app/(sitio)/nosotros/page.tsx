@@ -11,7 +11,7 @@ import BannerContacto from "@/components/ui/BannerContacto";
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Ovye Business Center: centro de negocios con oficinas virtuales, coworking y salas de reuniones. Conoce nuestra misión y visión.",
+    "Ovye Business Center: centro de negocios con oficinas privadas, oficinas virtuales, salas de juntas y área común. Conoce nuestra misión y visión.",
   ...metaDePagina("/nosotros"),
 };
 
@@ -31,7 +31,7 @@ export default function PaginaNosotros() {
         <div className="mt-8 grid items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="font-semibold text-ovye-gris">{antetitulo}</p>
-            <h1 className="mt-2 text-4xl font-bold uppercase leading-tight text-ovye-azul sm:text-5xl">{titulo}</h1>
+            <h1 className="mt-2 text-4xl font-bold leading-tight text-ovye-azul sm:text-5xl">{titulo}</h1>
             <p className="mt-6 text-lg leading-relaxed text-ovye-gris">{texto}</p>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl">
@@ -45,7 +45,7 @@ export default function PaginaNosotros() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2">
           <div>
             <p className="font-semibold text-ovye-gris">{misionVision.antetitulo}</p>
-            <h2 className="mt-2 text-3xl font-bold uppercase leading-tight text-ovye-azul sm:text-4xl">{misionVision.titulo}</h2>
+            <h2 className="mt-2 text-3xl font-bold leading-tight text-ovye-azul sm:text-4xl">{misionVision.titulo}</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ovye-gris">
               {misionVision.parrafos.map((p) => (
                 <p key={p.slice(0, 20)}>{p}</p>

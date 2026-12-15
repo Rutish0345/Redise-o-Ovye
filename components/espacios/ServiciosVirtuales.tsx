@@ -9,7 +9,7 @@ const iconos: LucideIcon[] = [MapPinned, Mail, Headset];
 export default function ServiciosVirtuales({ masBeneficios }: { masBeneficios: string[] }) {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20">
-      <h2 className="text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">Beneficios</h2>
+      <h2 className="text-3xl font-bold text-ovye-azul sm:text-5xl">Beneficios</h2>
 
       <div data-aparecer-grupo suppressHydrationWarning className="mt-10 grid gap-6 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-3">

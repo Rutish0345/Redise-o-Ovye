@@ -26,7 +26,7 @@ export default function NoEncontrada() {
         <MapPinOff className="size-10" strokeWidth={1.5} />
       </span>
       <p className="mt-8 font-titulos text-7xl font-bold text-ovye-azul">404</p>
-      <h1 className="mt-2 text-3xl font-bold uppercase text-ovye-negro sm:text-4xl">Esta página no existe</h1>
+      <h1 className="mt-2 text-3xl font-bold text-ovye-negro sm:text-4xl">Esta página no existe</h1>
       <p className="mt-4 max-w-md text-lg text-ovye-gris">
         Puede que el enlace esté mal escrito o que la página ya no esté disponible.
       </p>
