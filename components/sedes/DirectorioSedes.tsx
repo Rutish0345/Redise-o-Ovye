@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 
-import { sedesPresenciales, sedesCDMX, direccionCompleta, mapaSede, type Sede } from "@/data/sedes";
+import { sedesPresenciales, sedesCDMX, direccionCompleta, mapaSede, comoLlegar, type Sede } from "@/data/sedes";
+import MapaDiferido from "./MapaDiferido";
 
 const ciudades = [
   { id: "monterrey", nombre: "Monterrey", nota: "Oficinas privadas, oficinas virtuales y salas de juntas", lista: sedesPresenciales },
@@ -18,6 +19,8 @@ type Ciudad = (typeof ciudades)[number]["id"];
 export default function DirectorioSedes() {
   const [ciudad, setCiudad] = useState<Ciudad>("monterrey");
   const [elegida, setElegida] = useState<Sede>(sedesPresenciales[0]);
+  // El mapa de Google solo se carga cuando la persona lo pide la primera vez
+  const [mapaActivo, setMapaActivo] = useState(false);
 
   // Los enlaces del pie de página llegan con #monterrey o #cdmx
   useEffect(() => {
@@ -44,7 +47,10 @@ export default function DirectorioSedes() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl scroll-mt-32 px-5 pb-20">
+    <section className="relative mx-auto max-w-6xl px-5 pb-20">
+      {/* Anclas reales para /sedes#monterrey y /sedes#cdmx (funcionan aun sin JavaScript) */}
+      <span id="monterrey" className="absolute top-0" />
+      <span id="cdmx" className="absolute top-0" />
       {/* Pestañas de ciudad */}
       <div role="group" aria-label="Ciudad" className="flex flex-wrap gap-3">
         {ciudades.map((c) => (
@@ -98,12 +104,14 @@ export default function DirectorioSedes() {
         {/* Mapa de la sede elegida */}
         <div className="flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-white lg:col-span-3">
           <h2 className="sr-only">Mapa de la sede {elegida.nombre}</h2>
-          <iframe
+          <MapaDiferido
             key={elegida.slug}
-            title={`Mapa de la sede ${elegida.nombre}`}
+            titulo={`Mapa de la sede ${elegida.nombre}`}
             src={mapaSede(elegida)}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            enlace={comoLlegar(elegida)}
+            direccion={direccionCompleta(elegida)}
+            cargado={mapaActivo}
+            alCargar={() => setMapaActivo(true)}
             className="h-80 w-full flex-1 lg:h-auto lg:min-h-[26rem]"
           />
           <div className="flex flex-wrap items-center justify-between gap-3 p-5">

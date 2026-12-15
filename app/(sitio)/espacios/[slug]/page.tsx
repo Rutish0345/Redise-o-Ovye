@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+
+import { metaDePagina } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { espacios, buscarEspacio } from "@/data/espacios";
 import Encabezado from "@/components/espacios/Encabezado";
@@ -23,33 +24,17 @@ export async function generateMetadata({ params }: PageProps<"/espacios/[slug]">
   return {
     title: espacio.nombre,
     description: espacio.resumen,
-    alternates: { canonical: `/espacios/${slug}` },
-    openGraph: { images: [{ url: espacio.imagenes[0], alt: espacio.nombre }] },
+    ...metaDePagina(`/espacios/${slug}`, { url: espacio.imagenes[0], alt: espacio.nombre }),
   };
 }
 
-// La página no lee params directamente: lo hace el contenido dentro de Suspense,
-// así Next comparte la misma "carcasa" entre los 3 espacios y la navegación es instantánea
-export default function PaginaEspacio({ params }: PageProps<"/espacios/[slug]">) {
-  return (
-    <Suspense fallback={<Cargando />}>
-      <ContenidoEspacio params={params} />
-    </Suspense>
-  );
-}
+// Las 3 páginas ya se generan completas al compilar (generateStaticParams), así que
+// se leen los params sin Suspense: el HTML llega con todo el contenido visible desde
+// el principio (antes quedaba escondido hasta que cargaba JavaScript). instant = false
+// le avisa a Next que está bien esperar al servidor al navegar a esta ruta.
+export const instant = false;
 
-// Lo que se ve el instante en que carga (casi no se alcanza a notar)
-function Cargando() {
-  return (
-    <div className="mx-auto min-h-svh max-w-6xl animate-pulse px-5 pt-12 pb-16">
-      <div className="h-4 w-40 rounded bg-black/10" />
-      <div className="mt-6 h-12 w-2/3 rounded bg-black/10" />
-      <div className="mt-10 aspect-[16/7] rounded-3xl bg-black/10" />
-    </div>
-  );
-}
-
-async function ContenidoEspacio({ params }: { params: PageProps<"/espacios/[slug]">["params"] }) {
+export default async function PaginaEspacio({ params }: PageProps<"/espacios/[slug]">) {
   const { slug } = await params;
   const espacio = buscarEspacio(slug);
   if (!espacio) notFound();

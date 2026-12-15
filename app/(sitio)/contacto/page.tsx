@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { metaDePagina } from "@/lib/seo";
 import Link from "next/link";
 import { ChevronRight, Clock, Mail, Phone } from "lucide-react";
 
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   title: "Queremos estar en contacto contigo",
   description:
     "Escríbenos o llámanos para conocer nuestras oficinas privadas, oficinas virtuales y salas de juntas en Monterrey y la Ciudad de México.",
-  alternates: { canonical: "/contacto" },
+  ...metaDePagina("/contacto"),
 };
 
 export default function PaginaContacto() {

@@ -4,6 +4,9 @@ import { urlSitio } from "@/lib/url";
 import { espacios } from "@/data/espacios";
 import { sedes } from "@/data/sedes";
 
+// Fecha de la última actualización del contenido (cambiarla al publicar cambios grandes)
+const ACTUALIZADO = new Date("2026-12-14");
+
 // Mapa del sitio para Google: /sitemap.xml
 export default function sitemap(): MetadataRoute.Sitemap {
   const paginas = [
@@ -18,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return paginas.map((p) => ({
     url: `${urlSitio}${p.ruta}`,
+    lastModified: ACTUALIZADO,
     changeFrequency: "monthly",
     priority: p.prioridad,
   }));

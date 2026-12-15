@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { metaDePagina } from "@/lib/seo";
 import Link from "next/link";
 import { ChevronRight, TriangleAlert } from "lucide-react";
 
@@ -8,7 +10,7 @@ import { legal, avisoEsBorrador, PENDIENTE } from "@/data/legal";
 export const metadata: Metadata = {
   title: "Aviso de privacidad",
   description: "Cómo trata Ovye Business Center los datos personales que nos compartes por el sitio, WhatsApp, teléfono o correo.",
-  alternates: { canonical: "/aviso-de-privacidad" },
+  ...metaDePagina("/aviso-de-privacidad"),
 };
 
 // Muestra el dato o un aviso visible de que falta

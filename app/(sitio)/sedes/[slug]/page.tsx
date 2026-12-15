@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+
+import { metaDePagina } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ChevronRight, CircleCheck, Mail, MapPin, Navigation, Phone } from "lucide-react";
 
 import {
@@ -14,6 +15,7 @@ import {
   fotoSede,
   serviciosSede,
 } from "@/data/sedes";
+import MapaDiferido from "@/components/sedes/MapaDiferido";
 import FormularioContacto from "@/components/ui/FormularioContacto";
 import { DatosSede } from "@/components/seo/DatosEstructurados";
 
@@ -29,30 +31,15 @@ export async function generateMetadata({ params }: PageProps<"/sedes/[slug]">): 
   return {
     title: `Sede ${sede.nombre}`,
     description: `Ovye Business Center ${sede.nombre}: ${direccionCompleta(sede)}.`,
-    alternates: { canonical: `/sedes/${slug}` },
+    ...metaDePagina(`/sedes/${slug}`),
   };
 }
 
-// params se lee dentro de Suspense para que la navegación sea instantánea
-export default function PaginaSede({ params }: PageProps<"/sedes/[slug]">) {
-  return (
-    <Suspense fallback={<Cargando />}>
-      <ContenidoSede params={params} />
-    </Suspense>
-  );
-}
+// Las 12 sedes se generan completas al compilar: se leen los params sin Suspense
+// para que el HTML llegue con todo el contenido visible (ver espacios/[slug]).
+export const instant = false;
 
-function Cargando() {
-  return (
-    <div className="mx-auto min-h-svh max-w-6xl animate-pulse px-5 pt-12 pb-16">
-      <div className="h-4 w-48 rounded bg-black/10" />
-      <div className="mt-6 h-12 w-1/2 rounded bg-black/10" />
-      <div className="mt-10 aspect-[16/7] rounded-3xl bg-black/10" />
-    </div>
-  );
-}
-
-async function ContenidoSede({ params }: { params: PageProps<"/sedes/[slug]">["params"] }) {
+export default async function PaginaSede({ params }: PageProps<"/sedes/[slug]">) {
   const { slug } = await params;
   const sede = buscarSede(slug);
   if (!sede) notFound();
@@ -85,11 +72,11 @@ async function ContenidoSede({ params }: { params: PageProps<"/sedes/[slug]">["p
           </div>
         ) : (
           // Sedes de CDMX: el mapa toma el lugar de la foto
-          <iframe
-            title={`Mapa de la sede ${sede.nombre}`}
+          <MapaDiferido
+            titulo={`Mapa de la sede ${sede.nombre}`}
             src={mapaSede(sede)}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            enlace={comoLlegar(sede)}
+            direccion={direccionCompleta(sede)}
             className="aspect-[4/3] w-full rounded-3xl border border-black/10 lg:col-span-3"
           />
         )}
@@ -139,11 +126,11 @@ async function ContenidoSede({ params }: { params: PageProps<"/sedes/[slug]">["p
       {/* Mapa (en las de CDMX ya va arriba) */}
       {foto && (
       <section className="mx-auto max-w-6xl px-5 pb-20">
-        <iframe
-          title={`Mapa de la sede ${sede.nombre}`}
+        <MapaDiferido
+          titulo={`Mapa de la sede ${sede.nombre}`}
           src={mapaSede(sede)}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          enlace={comoLlegar(sede)}
+          direccion={direccionCompleta(sede)}
           className="h-96 w-full rounded-3xl border border-black/10"
         />
       </section>
