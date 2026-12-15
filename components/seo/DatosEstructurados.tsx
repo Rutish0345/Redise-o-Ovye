@@ -59,7 +59,9 @@ export function DatosSede({ sede }: { sede: Sede }) {
         address: {
           "@type": "PostalAddress",
           streetAddress: sede.direccion,
-          addressLocality: sede.municipio,
+          // "San Pedro Garza García, N.L." → localidad y estado por separado
+          addressLocality: sede.municipio.split(",")[0].trim(),
+          addressRegion: sede.municipio.split(",")[1]?.trim() ?? (sede.ciudad === "CDMX" ? "CDMX" : "N.L."),
           ...(sede.cp && { postalCode: sede.cp }),
           addressCountry: "MX",
         },

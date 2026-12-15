@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { metaDePagina } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Eye, Target } from "lucide-react";
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
   title: "Nosotros",
   description:
     "Ovye Business Center: centro de negocios con oficinas virtuales, coworking y salas de reuniones. Conoce nuestra misión y visión.",
-  alternates: { canonical: "/nosotros" },
+  ...metaDePagina("/nosotros"),
 };
 
 export default function PaginaNosotros() {

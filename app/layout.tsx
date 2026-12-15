@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Jost } from "next/font/google";
 import "./globals.css";
 
-import { urlSitio } from "@/lib/url";
+import { urlSitio, permitirIndexar } from "@/lib/url";
+import { ogBase } from "@/lib/seo";
 
 const jost = Jost({ variable: "--font-jost", subsets: ["latin"] });
 // Inter en los párrafos: se lee más clara que Mulish, sobre todo en textos chicos
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   // base para que las imágenes y enlaces de abajo sean direcciones completas
   metadataBase: new URL(urlSitio),
   title: {
-    default: "Ovye Business Center | Oficinas privadas, virtuales y salas de juntas",
+    // menos de 60 caracteres para que Google no lo corte
+    default: "Oficinas y salas de juntas en Monterrey y CDMX | Ovye",
     template: "%s | Ovye Business Center",
   },
   description:
@@ -26,15 +28,13 @@ export const metadata: Metadata = {
     "centro de negocios San Pedro Garza García",
   ],
   // vista previa al compartir el enlace en WhatsApp, Facebook, etc.
-  openGraph: {
-    type: "website",
-    locale: "es_MX",
-    siteName: "Ovye Business Center",
-    images: [{ url: "/img/espacios/recepcion.jpeg", width: 1147, height: 860, alt: "Recepción de Ovye Business Center" }],
-  },
+  openGraph: { ...ogBase, url: "/" },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  robots: permitirIndexar ? { index: true, follow: true } : { index: false, follow: false },
 };
+
+// Color de la barra del navegador en celulares
+export const viewport: Viewport = { themeColor: "#395cc7" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

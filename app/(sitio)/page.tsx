@@ -9,7 +9,9 @@ import { inicio } from "@/data/contenido";
 import { DatosEmpresa } from "@/components/seo/DatosEstructurados";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+import { metaDePagina } from "@/lib/seo";
+
+export const metadata: Metadata = metaDePagina("/");
 
 // Mismo orden de secciones que el inicio del sitio actual
 export default function Inicio() {
