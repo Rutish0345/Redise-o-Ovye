@@ -131,7 +131,7 @@ async function ContenidoSede({ params }: { params: PageProps<"/sedes/[slug]">["p
             rel="noopener noreferrer"
             className="mt-8 flex items-center justify-center gap-2 rounded-lg border border-ovye-azul px-5 py-3 font-semibold text-ovye-azul transition hover:bg-ovye-azul hover:text-white lg:mt-auto"
           >
-            <Navigation className="size-4" /> Cómo llegar
+            <Navigation className="size-4" /> Cómo llegar<span className="sr-only"> (abre en otra pestaña)</span>
           </a>
         </div>
       </section>

@@ -64,7 +64,7 @@ export default function FormularioContacto({ servicioInicial = "", sedeInicial =
         <p className="mt-5 text-sm text-ovye-gris">
           ¿No se abrió?{" "}
           <a href={enviado} target="_blank" rel="noopener noreferrer" className="font-semibold text-ovye-azul underline">
-            Abrir WhatsApp
+            Abrir WhatsApp<span className="sr-only"> (abre en otra pestaña)</span>
           </a>{" "}
           ·{" "}
           <button type="button" onClick={() => setEnviado(null)} className="font-semibold text-ovye-azul underline">

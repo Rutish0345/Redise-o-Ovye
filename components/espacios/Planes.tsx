@@ -58,17 +58,19 @@ export default function Planes() {
       {/* Ventana del plan (dialog nativo: se cierra con Esc o con el fondo) */}
       <dialog
         ref={ventana}
+        aria-labelledby="titulo-plan"
         onClick={(e) => e.target === ventana.current && ventana.current?.close()}
         className="m-auto w-[min(92vw,40rem)] rounded-3xl p-0 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       >
         <div className="flex max-h-[85vh] flex-col">
           {/* Pestañas para cambiar de plan sin cerrar */}
           <div className="flex items-center gap-2 border-b border-black/10 p-4">
-            <div className="flex flex-1 gap-1 overflow-x-auto rounded-xl bg-ovye-azul-claro p-1">
+            <div role="group" aria-label="Planes" className="flex flex-1 gap-1 overflow-x-auto rounded-xl bg-ovye-azul-claro p-1">
               {planes.map((p, i) => (
                 <button
                   key={p.nombre}
                   onClick={() => setActual(i)}
+                  aria-pressed={i === actual}
                   className={`flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition ${
                     i === actual ? "bg-ovye-azul text-white shadow" : "text-ovye-azul hover:bg-white"
                   }`}
@@ -83,7 +85,7 @@ export default function Planes() {
           </div>
 
           <div className="overflow-y-auto p-7">
-            <h3 className="text-2xl font-bold text-ovye-azul">{plan.nombre}</h3>
+            <h3 id="titulo-plan" className="text-2xl font-bold text-ovye-azul">{plan.nombre}</h3>
             {plan.precio && <p className="mt-1 text-xl font-bold text-ovye-negro">{plan.precio}</p>}
 
             <ul className="mt-6 space-y-3">
@@ -106,7 +108,7 @@ export default function Planes() {
               rel="noopener noreferrer"
               className="block rounded-lg bg-ovye-azul px-5 py-3.5 text-center font-semibold text-white transition hover:bg-ovye-azul-oscuro"
             >
-              Solicitar información
+              Solicitar información por WhatsApp<span className="sr-only"> (abre en otra pestaña)</span>
             </a>
           </div>
         </div>

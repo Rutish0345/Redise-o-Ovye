@@ -75,11 +75,13 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           {inicio.ubicaciones.titulo}
         </h2>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        {/* aria-pressed le dice al lector de pantalla cuál filtro está activo */}
+        <div role="group" aria-label="Tipo de sede" className="mt-8 flex flex-wrap justify-center gap-3">
           {filtros.map((f) => (
             <button
               key={f.valor}
               onClick={() => cambiarFiltro(f.valor)}
+              aria-pressed={filtro === f.valor}
               className={`rounded-lg border px-5 py-2.5 font-medium transition ${
                 filtro === f.valor
                   ? "border-ovye-azul bg-ovye-azul text-white"
@@ -91,7 +93,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           ))}
         </div>
 
-        <div data-aparecer suppressHydrationWarning className="relative mt-10">
+        <div data-aparecer suppressHydrationWarning role="region" aria-roledescription="carrusel" aria-label="Ubicaciones" className="relative mt-10">
           {/* Flecha izquierda, a un lado de las tarjetas */}
           <button
             onClick={() => mover(-1)}
@@ -111,11 +113,13 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
             {lista.map((s) => (
               <article
                 key={s.slug}
+                // Si el foco llega a una tarjeta escondida (con Tab), el carrusel se mueve hasta ella
+                onFocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" })}
                 className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] 3xl:w-[calc((100%-6rem)/5)]"
               >
                 <div className="relative aspect-[4/3]">
                   {fotoSede(s) ? (
-                    <Image src={fotoSede(s)!} alt={`Sede ${s.nombre}`} fill sizes="(min-width: 2560px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    <Image src={fotoSede(s)!} alt="" fill sizes="(min-width: 2560px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   ) : (
                     // Sedes de CDMX: solo domicilio, sin foto de oficina
                     <div className="grid h-full place-items-center bg-gradient-to-br from-ovye-azul to-ovye-azul-oscuro text-white">
@@ -141,7 +145,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
                     </a>
                   )}
                   <Link href={`/sedes/${s.slug}`} className="mt-auto pt-5 font-semibold text-ovye-negro hover:text-ovye-azul">
-                    Ver ubicación →
+                    Ver ubicación<span className="sr-only"> de la sede {s.nombre}</span> <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </article>
@@ -160,7 +164,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
         </div>
 
         {/* Contador */}
-        <p className="mt-8 text-center text-sm text-ovye-gris">
+        <p aria-live="polite" className="mt-8 text-center text-sm text-ovye-gris">
           {vista.desde}–{vista.hasta} de {lista.length}
         </p>
       </div>

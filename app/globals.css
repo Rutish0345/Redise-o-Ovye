@@ -52,6 +52,35 @@ html {
   font-size: clamp(1rem, 0.55vw + 0.5625rem, 1.875rem);
 }
 
+/* El encabezado fijo mide unos 6.5rem: al saltar a una sección o al enfocar
+   un campo con Tab, el navegador deja ese espacio para que no quede tapado */
+html {
+  scroll-padding-top: 7.5rem;
+}
+
+/* Anillo de foco propio, visible sobre fondos claros y oscuros
+   (blanco por dentro y azul oscuro por fuera) */
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--color-ovye-azul-oscuro);
+}
+
+/* "Saltar al contenido": escondido hasta que recibe el foco */
+.saltar-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: var(--color-ovye-azul-oscuro);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  color: #fff;
+}
+.saltar-contenido:focus {
+  top: 1rem;
+}
+
 body {
   line-height: 1.65;
   background: var(--color-ovye-fondo);

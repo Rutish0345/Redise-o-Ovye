@@ -3,8 +3,7 @@ import Image from "next/image";
 import { inicio } from "@/data/contenido";
 
 // Las 4 fotos del sitio original con su título arriba.
-// En computadora, al pasar el mouse la foto crece y sube su nombre;
-// en celular el nombre siempre se ve.
+// El nombre siempre se ve; al pasar el mouse la foto crece.
 export default function Galeria() {
   const { fotos, titulo } = inicio.galeria;
 
@@ -22,12 +21,12 @@ export default function Galeria() {
           >
             <Image
               src={f.src}
-              alt={f.titulo}
+              alt=""
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition duration-500 group-hover:scale-110"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ovye-azul/90 via-ovye-azul/50 to-transparent p-5 pt-16 font-titulos text-xl font-semibold text-white transition duration-300 lg:translate-y-full lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ovye-azul/90 via-ovye-azul/50 to-transparent p-5 pt-16 font-titulos text-xl font-semibold text-white">
               {f.titulo}
             </figcaption>
           </figure>
