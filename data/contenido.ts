@@ -4,28 +4,30 @@
 export const inicio = {
   hero: {
     antetitulo: "Ovye Business Center",
-    titulo: "Un espacio para",
-    palabras: ["Trabajar", "Crear", "Conocer"], // se escriben y borran una por una
+    // El título dice qué se ofrece y dónde; el efecto de escritura queda abajo como adorno
+    titulo: "Oficinas y salas de juntas en Monterrey y CDMX",
+    frase: "Un espacio para",
+    palabras: ["trabajar", "crear", "conocer"],
   },
 
-  // Las 3 tarjetas que van abajo del hero
+  // Las 3 tarjetas que van abajo del hero: mismo nombre que en el menú
   tarjetas: [
     {
       icono: "Monitor",
-      titulo: "Oficinas equipadas",
-      texto: "Descubre los espacios de trabajo que tenemos para ti.",
+      titulo: "Oficinas privadas",
+      texto: "Oficina lista para trabajar, con recepción, internet y sala de juntas.",
       href: "/espacios/oficinas-privadas",
     },
     {
       icono: "PenTool",
-      titulo: "Servicios digitales",
-      texto: "Conoce los servicios digitales que ofrecemos para impulsar tu negocio.",
+      titulo: "Oficinas virtuales",
+      texto: "Domicilio fiscal y comercial, correspondencia y atención de llamadas.",
       href: "/espacios/oficinas-virtuales",
     },
     {
       icono: "ClipboardList",
       titulo: "Salas de juntas",
-      texto: "Descubre las comodidades que ofrecemos en nuestras salas de juntas.",
+      texto: "Salas equipadas para reuniones con clientes o con tu equipo.",
       href: "/espacios/salas-de-juntas",
     },
   ],
