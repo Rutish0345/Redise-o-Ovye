@@ -9,7 +9,7 @@ export default function Galeria() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20">
-      <h2 data-aparecer suppressHydrationWarning className="mx-auto max-w-3xl text-center text-3xl font-bold uppercase leading-tight text-ovye-azul sm:text-4xl">
+      <h2 data-aparecer suppressHydrationWarning className="mx-auto max-w-3xl text-center text-3xl font-bold leading-tight text-ovye-azul sm:text-4xl">
         {titulo}
       </h2>
 

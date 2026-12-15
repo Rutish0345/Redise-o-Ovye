@@ -64,7 +64,7 @@ export default async function PaginaEspacio({ params }: PageProps<"/espacios/[sl
 
       {/* 2. Lo que comparten todos los espacios, en versión corta.
           Los testimonios se quedan solo en el inicio. */}
-      <RecursosCompactos titulo={espacio.tituloRecursos} />
+      <RecursosCompactos titulo={espacio.tituloRecursos} sinSalas={slug === "salas-de-juntas"} />
 
       {/* En el sitio original, oficinas virtuales muestra las ubicaciones */}
       {esVirtual && <Sedes filtroInicial="virtuales" />}

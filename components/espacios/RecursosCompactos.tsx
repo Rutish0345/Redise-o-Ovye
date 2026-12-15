@@ -6,13 +6,14 @@ const iconos: Record<string, LucideIcon> = { Globe, Users, Car, Coffee, Building
 
 // Versión corta de "Recursos" para las páginas de espacios: solo icono y nombre.
 // La versión completa, con descripción, está en el inicio.
-export default function RecursosCompactos({ titulo }: { titulo: string }) {
+export default function RecursosCompactos({ titulo, sinSalas = false }: { titulo: string; sinSalas?: boolean }) {
+  const lista = sinSalas ? beneficios.filter((b) => b.icono !== "Users") : beneficios;
   return (
     <section className="border-y border-black/5 bg-white">
       <div className="mx-auto max-w-6xl px-5 py-14">
-        <h2 className="text-center text-2xl font-bold uppercase text-ovye-azul sm:text-3xl">{titulo}</h2>
+        <h2 className="text-center text-2xl font-bold text-ovye-azul sm:text-3xl">{titulo}</h2>
         <ul data-aparecer-grupo suppressHydrationWarning className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-          {beneficios.map((b) => {
+          {lista.map((b) => {
             const Icono = iconos[b.icono];
             return (
               <li key={b.titulo} className="flex flex-col items-center text-center">

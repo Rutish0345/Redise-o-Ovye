@@ -6,7 +6,7 @@ import { testimonios } from "@/data/contenido";
 export default function Testimonios() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20">
-      <h2 data-aparecer suppressHydrationWarning className="text-center text-3xl font-bold uppercase text-ovye-azul sm:text-5xl">Testimonios</h2>
+      <h2 data-aparecer suppressHydrationWarning className="text-center text-3xl font-bold text-ovye-azul sm:text-5xl">Testimonios</h2>
 
       <div data-aparecer-grupo suppressHydrationWarning className="mt-12 grid gap-6 md:grid-cols-3">
         {testimonios.map((t) => (

@@ -1,5 +1,6 @@
-// Los tres servicios principales. Textos tomados del sitio actual,
-// solo con ortografía corregida.
+// Los tres servicios principales. Textos basados en el sitio actual, ajustados según
+// la auditoría: títulos cortos, sin promesas que choquen con el horario publicado
+// (pendiente de confirmar con Ovye) y sin anglicismos.
 
 export type Espacio = {
   slug: string;
@@ -19,11 +20,11 @@ export const espacios: Espacio[] = [
     slug: "oficinas-privadas",
     nombre: "Oficinas privadas",
     resumen:
-      "Con nuestras oficinas privadas, tu empresa prosperará en un entorno profesional y colaborativo.",
-    titulo: "Oficinas Privadas en Ovye Business Center: Tu Espacio para Crecer",
+      "Oficinas amuebladas y listas para usar, con domicilio fiscal, recepción y sala de juntas.",
+    titulo: "Tu oficina privada en Ovye",
     descripcion: [
-      "Descubre tu espacio para crear, contratando una de nuestras oficinas privadas en OVYE. Obtén beneficios clave para tu negocio, incluyendo domicilio fiscal y comercial, manejo integral de correspondencia y contestación telefónica personalizada.",
-      "Además, disfruta de tiempo completo, horas ilimitadas en la sala de juntas, horario de oficina flexible y acceso mediante huella biométrica para mayor seguridad. Incluimos servicios esenciales como luz, agua y limpieza diaria, así como una barra de café y agua para tu comodidad.",
+      "Al contratar una oficina privada en Ovye obtienes domicilio fiscal y comercial, manejo de correspondencia y contestación telefónica personalizada para tu negocio.",
+      "Además, incluye horas de sala de juntas y entrada con huella biométrica. Luz, agua, limpieza diaria y barra de café ya están incluidos.",
     ],
     tituloIncluye: "Beneficios",
     incluye: [
@@ -32,14 +33,14 @@ export const espacios: Espacio[] = [
       "Manejo de correspondencia",
       "Contestación telefónica personalizada",
       "Horas de la sala de juntas",
-      "Horario de oficina ilimitado",
+      "Acceso en horario de oficina",
       "Entrada a la sucursal por medio de huella biométrica",
-      "Luz, Agua, Limpieza Diaria",
+      "Luz, agua y limpieza diaria",
       "Barra de café y agua",
       "Servicio de escáner",
       "30 impresiones en blanco y negro",
     ],
-    tituloRecursos: "Explora los recursos que ofrecemos para nuestras oficinas privadas.",
+    tituloRecursos: "Recursos para tu oficina",
     tituloContacto: "¿Quieres más información de nuestras oficinas privadas?",
     imagenes: [
       "/img/espacios/oficina-privada.jpeg",
@@ -51,22 +52,22 @@ export const espacios: Espacio[] = [
     slug: "oficinas-virtuales",
     nombre: "Oficinas virtuales",
     resumen:
-      "Ofrecemos un servicio de oficinas virtuales flexibles y costos eficientes para profesionales, impulsando tu plan de negocios sin altos costos de operación.",
-    titulo: "Impulsa tu Negocio con nuestras Oficinas Virtuales",
+      "Domicilio comercial y fiscal, correspondencia y atención telefónica, sin pagar una oficina física.",
+    titulo: "Oficina virtual para tu negocio",
     descripcion: [
-      "En Ovye Business Center, creemos en brindarte soluciones digitales que se adaptan a tus necesidades profesionales a través de nuestro servicio de oficinas virtuales. Nuestra plataforma te permite impulsar tu plan de negocios sin altos costos de operación. Obtén una dirección comercial y correspondencia, y si lo necesitas, elige una oficina virtual con dirección fiscal. Además, te ofrecemos una secretaria virtual para atención telefónica personalizada.",
-      "Nuestro servicio de Oficinas Virtuales cuenta con varios planes, Básico, Pro, Empresarial y Ejecutiva, disfruta de recepción de correspondencia, domicilio fiscal y comercial, atención personalizada de entidades gubernamentales y bancarias, y acceso a horas de salas de juntas. Únete a nosotros y lleva tu empresa al siguiente nivel con nuestros servicios digitales eficientes y versátiles.",
+      "Con una oficina virtual en Ovye obtienes una dirección comercial y recepción de correspondencia sin los costos de una oficina física. Si lo necesitas, puedes elegir un plan con dirección fiscal y una secretaria virtual para atención telefónica personalizada.",
+      "Hay cuatro planes: Básico, Pro, Empresarial y Ejecutivo. Según el plan, incluyen recepción de correspondencia, domicilio fiscal y comercial, atención ante instituciones de gobierno y bancos, y horas de sala de juntas.",
     ],
     tituloIncluye: "Más beneficios",
     incluye: [
-      "Contestación Telefónica Personalizada",
-      "Transferencia de Llamadas Telefónicas",
-      "Horas en las Salas de Juntas",
-      "Networking",
-      "Línea Telefónica Directa",
-      "Horas de Oficina Privada",
+      "Contestación telefónica personalizada",
+      "Transferencia de llamadas",
+      "Horas en las salas de juntas",
+      "Eventos para conocer a otros clientes",
+      "Línea telefónica directa",
+      "Horas de oficina privada",
     ],
-    tituloRecursos: "Explora Nuestros Recursos Completos en nuestros Espacios de Trabajo",
+    tituloRecursos: "Recursos incluidos",
     tituloContacto: "¿Quieres más información de nuestras oficinas virtuales?",
     imagenes: [
       "/img/espacios/virtual-1.jpg",
@@ -78,11 +79,11 @@ export const espacios: Espacio[] = [
     slug: "salas-de-juntas",
     nombre: "Salas de juntas",
     resumen:
-      "Descubre la comodidad y privacidad de nuestras salas de juntas profesionales en Ovye Business Center.",
-    titulo: "Impulsa tus Reuniones: Salas de Juntas en Ovye Business Center",
+      "Salas privadas y equipadas para juntas, entrevistas, capacitaciones y videoconferencias.",
+    titulo: "Salas de juntas equipadas",
     descripcion: [
-      "Ponemos a tu disposición nuestras equipadas salas de juntas en Ovye Business Center. Diseñadas para brindar privacidad y comodidad, son ideales para entrevistas, capacitaciones, videoconferencias y juntas de trabajo. Nuestro ambiente profesional y servicios de calidad, como internet, teléfono, proyector y coffee break, aseguran el éxito de tus reuniones.",
-      "Descubre un espacio donde la productividad y la eficiencia se encuentran con la elegancia y la funcionalidad. Contáctanos para solicitar más información sobre nuestras salas de juntas y reservar tu espacio. En Ovye, estamos comprometidos a ofrecerte la mejor experiencia para impulsar el desarrollo de tu empresa.",
+      "Nuestras salas de juntas son privadas y cómodas, ideales para entrevistas, capacitaciones, videoconferencias y juntas de trabajo. Incluyen internet, teléfono, proyector y café de cortesía.",
+      "Escríbenos para conocer la disponibilidad y reservar tu sala.",
     ],
     tituloIncluye: "Beneficios",
     incluye: [
@@ -90,10 +91,10 @@ export const espacios: Espacio[] = [
       "Teléfono",
       "Proyector",
       "Un área privada",
-      "Coffee break",
+      "Café de cortesía",
     ],
-    tituloRecursos: "Explora Nuestros Recursos Completos para nuestras Salas de juntas",
-    tituloContacto: "¿Quieres más información de nuestras salas de junta?",
+    tituloRecursos: "Recursos para tus reuniones",
+    tituloContacto: "¿Quieres más información de nuestras salas de juntas?",
     imagenes: [
       "/img/espacios/sala-de-juntas.jpeg",
       "/img/espacios/meeting-room.jpg",

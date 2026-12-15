@@ -1,5 +1,7 @@
-// Textos del inicio y de "Nosotros", tomados del sitio actual.
-// Solo se corrigió ortografía (acentos, "Coffee", etc.).
+// Textos del inicio y de "Nosotros", basados en el sitio actual.
+// Ajustados según la auditoría: títulos cortos en tipo oración, sin frases que
+// prometan de más ("de excelencia", "líder") y el coworking como "área común",
+// que es como aparece en los planes de oficina virtual.
 
 export const inicio = {
   hero: {
@@ -33,102 +35,95 @@ export const inicio = {
   ],
 
   comodidad: {
-    antetitulo: "Trabaja con Comodidad",
-    titulo: "Oficinas Virtuales y Físicas equipadas en Ovye Business Center",
+    antetitulo: "Trabaja con comodidad",
+    titulo: "Oficinas listas para trabajar",
     parrafos: [
-      "Descubre el lujo de tener espacios de trabajo listos para usar en Ovye Business Center. Nuestras oficinas completamente equipadas te ofrecen la flexibilidad y eficiencia que necesitas para impulsar tu negocio al siguiente nivel. Desde tecnología de punta hasta mobiliario ergonómico, contamos con todo lo que necesitas para alcanzar el éxito.",
-      "Además, para brindarte un entorno empresarial aún más completo, contamos con oficinas virtuales de primera categoría. Nuestra plataforma de oficina virtual te permite gestionar tu negocio desde cualquier lugar, acceder a servicios de recepción y atención telefónica personalizada, y disfrutar de una dirección comercial prestigiosa. Con nuestro servicio de internet seguro y rápido, estarás conectado en todo momento, lo que te permitirá mantener la productividad en cualquier situación.",
+      "Nuestras oficinas privadas están amuebladas y listas para usar: mobiliario ergonómico, internet seguro y rápido, recepción y atención telefónica personalizada.",
+      "Si no necesitas un espacio físico, la oficina virtual te da domicilio comercial y fiscal, recepción de correspondencia y atención telefónica, para que tu negocio tenga una dirección profesional desde el primer día.",
     ],
-    imagen: { src: "/img/espacios/espacio-trabajo.jpg", alt: "Espacios de Trabajo" },
+    imagen: { src: "/img/espacios/espacio-trabajo.jpg", alt: "Oficina equipada en Ovye Business Center" },
   },
 
-  // Las 4 fotos del sitio original, con el título arriba (sin enlaces)
+  // Las 4 fotos del sitio original, con el mismo nombre que se usa en el menú
   galeria: {
     fotos: [
-      { src: "/img/espacios/sala-junta-2.jpg", titulo: "Salas de Junta" },
-      { src: "/img/espacios/recepcion.jpeg", titulo: "Espacios Coworking" },
-      { src: "/img/espacios/oficina-equipada.jpg", titulo: "Oficinas equipadas" },
-      { src: "/img/espacios/servicios-digitales.jpg", titulo: "Servicios Digitales" },
+      { src: "/img/espacios/sala-junta-2.jpg", titulo: "Salas de juntas" },
+      { src: "/img/espacios/recepcion.jpeg", titulo: "Área común" },
+      { src: "/img/espacios/oficina-equipada.jpg", titulo: "Oficinas privadas" },
+      { src: "/img/espacios/servicios-digitales.jpg", titulo: "Oficinas virtuales" },
     ],
-    titulo: "Descubre los espacios de trabajo que tenemos en Ovye Business Center",
+    titulo: "Conoce nuestros espacios",
   },
 
   recursos: {
-    antetitulo: "Impulsa tu negocio",
-    titulo: "Explora Nuestros Recursos Completos en nuestros Espacios de Trabajo",
+    antetitulo: "Incluido en todos los espacios",
+    titulo: "Recursos para tu negocio",
   },
 
   cta: {
-    titulo: "¡Contáctanos Hoy! Encuentra tu espacio de trabajo en Ovye Business Center",
+    titulo: "¡Contáctanos hoy!",
     texto:
-      "Descubre un centro de negocios de excelencia con oficinas virtuales, espacios de coworking y salas de reuniones. Trabaja en un espacio de trabajo profesional, eficiente y colaborativo. ¡Comunícate ahora para llevar tu empresa al siguiente nivel!",
+      "Oficinas privadas, oficinas virtuales, salas de juntas y área común en Monterrey y la Ciudad de México. Escríbenos y te ayudamos a elegir el espacio para tu empresa.",
     boton: "Contáctanos",
   },
 
   ubicaciones: {
-    antetitulo: "Ovye Business Center",
-    titulo: "Conoce nuestras ubicaciones",
+    antetitulo: "Monterrey y Ciudad de México",
+    titulo: "Conoce nuestras sedes",
   },
 };
 
 export const nosotros = {
   antetitulo: "Ovye Business Center",
-  titulo: "Un Espacio de trabajo para Crecer",
+  titulo: "Un espacio para crecer",
   texto:
-    "En Ovye Business Center, somos un centro de negocios especializado en proporcionar soluciones flexibles y profesionales para tu espacio de trabajo. Ofrecemos oficinas virtuales y espacios de coworking totalmente equipados, así como salas de reuniones colaborativas. Nuestro objetivo es brindarte un ambiente de trabajo eficiente, seguro y cómodo, impulsando el desarrollo de tus proyectos y facilitando la conexión entre profesionales y empresas. Descubre un espacio de trabajo colaborativo y flexible donde tus metas empresariales se hacen realidad.",
+    "Ovye Business Center es un centro de negocios que ofrece oficinas privadas, oficinas virtuales, salas de juntas y un área común de trabajo. Nuestro objetivo es darte un ambiente profesional, seguro y cómodo para que te enfoques en tu negocio y conectes con otros profesionales y empresas.",
   misionVision: {
-    antetitulo: "Nuestra Misión y Visión",
-    titulo: "Ovye Business Center Impulsando el Éxito",
+    antetitulo: "Misión y visión",
+    titulo: "Lo que nos mueve",
     parrafos: [
-      "En Ovye Business Center, nuestra misión es proveer soluciones en oficinas virtuales y espacios de coworking, garantizando un ambiente de trabajo profesional y eficiente para nuestros clientes. Nos esforzamos por ofrecer servicios de excelencia y valor agregado, buscando siempre la completa satisfacción de quienes confían en nosotros para potenciar su crecimiento empresarial.",
-      "Nuestra visión es ser reconocidos como un centro de negocios líder, destacándonos por proporcionar espacios de trabajo colaborativos y flexibles. Como socio estratégico de las empresas, aspiramos a ser la opción preferida para profesionistas, emprendedores y pymes que buscan un ambiente inspirador para alcanzar sus objetivos de negocio. En Ovye Business Center, trabajamos con pasión y dedicación para contribuir al éxito de nuestros clientes y ser una referencia en el mundo empresarial.",
+      "Acompañamos a profesionistas, emprendedores y pymes con espacios de trabajo y servicios de apoyo, para que puedan crecer sin los costos de tener una oficina propia.",
     ],
   },
-  // Banner final de Nosotros (en el original cambia el título respecto al inicio)
-  cta: "¡Contáctanos Hoy! Impulsa tu Negocio en Ovye Business Center",
+  // Banner final de Nosotros
+  cta: "¡Contáctanos hoy!",
+  // Antes estaban cruzadas: la misión decía lo que hoy es la visión y al revés
   mision:
-    "Ser un socio estratégico para las empresas ofreciendo una solución integral de valor agregado que sirva como plataforma a sus actividades de negocios.",
+    "Proveer soluciones en oficinas virtuales y servicios de apoyo a los negocios de manera eficiente y oportuna, buscando la completa satisfacción de nuestros clientes.",
   vision:
-    "Proveer soluciones en oficinas virtuales y servicios de apoyo a los negocios de manera eficiente, oportuna y de excelencia, buscando la completa satisfacción de nuestros clientes.",
+    "Ser un socio estratégico para las empresas, con una solución integral que sirva como plataforma para sus actividades de negocio.",
 };
 
-// "Explora Nuestros Recursos Completos" (se repite en varias páginas)
 export const beneficios = [
   {
     icono: "Globe",
-    titulo: "Servicio de Internet Seguro y Rápido",
-    texto:
-      "Disfruta de una conexión a internet segura y de alta velocidad en nuestro Centro de Negocios. Mantente conectado y productivo en todo momento.",
+    titulo: "Internet seguro y rápido",
+    texto: "Conexión a internet segura y de alta velocidad para que trabajes sin interrupciones.",
   },
   {
     icono: "Users",
-    titulo: "Salas de Reuniones Privadas y Equipadas",
-    texto:
-      "Nuestras Salas de Reuniones en Ovye Business Center ofrecen privacidad y están equipadas con todo lo necesario para tus encuentros profesionales.",
+    titulo: "Salas de reuniones equipadas",
+    texto: "Salas privadas con lo necesario para tus juntas, entrevistas y videoconferencias.",
   },
   {
     icono: "Car",
-    titulo: "Amplio y Seguro Estacionamiento",
-    texto:
-      "Nuestra plaza cuenta con un amplio estacionamiento vigilado las 24 horas para garantizar la seguridad de tu vehículo.",
+    titulo: "Estacionamiento amplio y vigilado",
+    texto: "La plaza cuenta con estacionamiento amplio y vigilado las 24 horas.",
   },
   {
     icono: "Coffee",
-    titulo: "Coffee Break y Networking",
-    texto:
-      "Disfruta de momentos clave y oportunidades de networking durante nuestros Coffee Break en un ambiente colaborativo.",
+    titulo: "Café de cortesía",
+    texto: "Barra de café y agua, y espacios para conocer a otros profesionales que trabajan en Ovye.",
   },
   {
     icono: "Building2",
-    titulo: "Asistencia en Reservaciones de Hotel",
-    texto:
-      "Te ayudamos a encontrar la mejor opción de hoteles para tus viajes de negocios, sin importar el destino.",
+    titulo: "Apoyo con reservaciones de hotel",
+    texto: "Te ayudamos a encontrar hotel para tus viajes de negocios.",
   },
   {
     icono: "ShieldCheck",
-    titulo: "Seguridad las 24 horas y Circuito de Cámaras",
-    texto:
-      "Nuestra plaza comercial y oficinas cuentan con seguridad las 24 horas y un sistema de cámaras para brindarte tranquilidad.",
+    titulo: "Seguridad y cámaras 24 horas",
+    texto: "La plaza y las oficinas cuentan con vigilancia las 24 horas y circuito de cámaras.",
   },
 ];
 

@@ -12,35 +12,36 @@ export type Plan = {
 
 export const planes: Plan[] = [
   {
-    nombre: "Oficina Virtual Básico",
+    nombre: "Plan Básico",
     incluye: [
       "Atención personalizada al SAT, IMSS, INFONAVIT, e instituciones bancarias",
       "Servicio de recepción, paquetería y correspondencia",
       "Servicio de notificación por correo electrónico",
       "Apoyo en la recepción de documentos",
-      "Domicilio Comercial",
+      "Domicilio comercial",
     ],
   },
   {
-    nombre: "Oficina Virtual Pro",
+    nombre: "Plan Pro",
     anterior: "Básico",
     incluye: ["Dirección fiscal"],
   },
   {
-    nombre: "Oficina Virtual Empresarial",
+    nombre: "Plan Empresarial",
     anterior: "Pro",
     incluye: [
-      "20 horas mensuales de área común (cowork y/o sala de juntas)",
+      "20 horas mensuales de área común o sala de juntas",
       "15 impresiones en blanco y negro",
       "Servicio de agua, luz, limpieza, aire acondicionado",
     ],
   },
   {
-    nombre: "Oficina Virtual Ejecutiva",
+    nombre: "Plan Ejecutivo",
     anterior: "Empresarial",
     incluye: [
       "10 horas mensuales en uso de oficina privada",
-      "Secretaría Virtual Personalizada 24/7",
+      // "24/7" en el sitio original: pendiente de confirmar con Ovye
+      "Secretaria virtual personalizada",
     ],
   },
 ];

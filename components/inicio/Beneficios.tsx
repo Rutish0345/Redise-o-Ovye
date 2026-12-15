@@ -13,7 +13,7 @@ export default function Beneficios({ antetitulo = "Impulsa tu negocio", titulo }
   return (
     <section className="mx-auto max-w-6xl px-5 py-20">
       <p className="text-center font-semibold text-ovye-gris">{antetitulo}</p>
-      <h2 data-aparecer suppressHydrationWarning className="mx-auto mt-2 max-w-4xl text-center text-3xl font-bold uppercase leading-tight text-ovye-azul sm:text-5xl">
+      <h2 data-aparecer suppressHydrationWarning className="mx-auto mt-2 max-w-4xl text-center text-3xl font-bold leading-tight text-ovye-azul sm:text-5xl">
         {titulo}
       </h2>
 
