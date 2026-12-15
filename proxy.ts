@@ -5,6 +5,14 @@ import { NextResponse, type NextRequest } from "next/server";
 // renueva la sesión de Supabase y, si nadie ha iniciado sesión, manda al login.
 // Las páginas públicas no pasan por aquí (ver "matcher" abajo).
 export async function proxy(request: NextRequest) {
+  const enLogin = request.nextUrl.pathname === "/admin/login";
+
+  // Si todavía no se configuró Supabase (variables de entorno), no se intenta
+  // validar nada: se manda al login, que muestra un aviso en lugar de fallar.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    return enLogin ? NextResponse.next() : NextResponse.redirect(new URL("/admin/login", request.url));
+  }
+
   let respuesta = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -28,8 +36,6 @@ export async function proxy(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const enLogin = request.nextUrl.pathname === "/admin/login";
 
   if (!user && !enLogin) {
     return NextResponse.redirect(new URL("/admin/login", request.url));
