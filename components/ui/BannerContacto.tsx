@@ -14,7 +14,7 @@ export default function BannerContacto({ titulo = inicio.cta.titulo }: { titulo?
       {/* Velo más oscuro para que el texto blanco tenga buen contraste sobre la foto */}
       <div className="absolute inset-0 -z-10 bg-ovye-azul-oscuro/90" />
 
-      <div data-aparecer suppressHydrationWarning className="mx-auto max-w-3xl px-5 py-20 text-center text-white">
+      <div data-aparecer suppressHydrationWarning className="mx-auto max-w-3xl px-5 py-12 text-center text-white sm:py-20">
         <h2 className="text-3xl font-bold leading-tight sm:text-4xl">{titulo}</h2>
         <p className="mt-4 text-lg text-white">{texto}</p>
         <Link href="/contacto" className="mt-8 inline-block rounded-lg bg-white px-8 py-3.5 font-semibold text-ovye-azul transition hover:bg-ovye-verde hover:text-ovye-negro">
