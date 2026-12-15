@@ -27,8 +27,8 @@ export default function PaginaContacto() {
       <p className="mt-6 font-semibold text-ovye-gris">Contáctanos</p>
       <h1 className="mt-1 text-4xl font-bold uppercase text-ovye-azul sm:text-6xl">Queremos escucharte</h1>
       <p className="mt-4 max-w-2xl text-lg text-ovye-gris">
-        ¿Tienes dudas o quisieras visitarnos para conocer nuestras oficinas? Llena nuestro formulario de
-        contacto y nos pondremos en contacto contigo.
+        ¿Tienes dudas o quisieras visitarnos para conocer nuestras oficinas? Escríbenos con el
+        formulario: se abrirá WhatsApp con tu mensaje listo y te respondemos en horario de oficina.
       </p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-5">

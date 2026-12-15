@@ -11,7 +11,7 @@ export default function ContactoEspacio({ titulo, servicio }: Props) {
           <p className="font-semibold text-white/90">Contáctanos</p>
           <h2 className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-4xl">{titulo}</h2>
           <p className="mt-4 max-w-md text-white/90">
-            Déjanos tus datos y te enviamos la información por WhatsApp.
+            Déjanos tus datos y se abrirá WhatsApp con tu mensaje listo para enviarnos. Te respondemos en horario de oficina.
           </p>
         </div>
 
