@@ -2,10 +2,6 @@ import type { Metadata } from "next";
 import { Inter, Jost } from "next/font/google";
 import "./globals.css";
 
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import BotonWhatsApp from "@/components/layout/BotonWhatsApp";
-import AnimarAlScroll from "@/components/layout/AnimarAlScroll";
 import { urlSitio } from "@/lib/url";
 
 const jost = Jost({ variable: "--font-jost", subsets: ["latin"] });
@@ -43,13 +39,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-MX" className={`${jost.variable} ${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <BotonWhatsApp />
-        <AnimarAlScroll />
-      </body>
+      {/* El encabezado y el pie van en app/(sitio)/layout.tsx; el panel /admin tiene el suyo */}
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
