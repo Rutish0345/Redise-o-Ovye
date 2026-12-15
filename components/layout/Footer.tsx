@@ -20,9 +20,9 @@ const ciudades = [
 export default function Footer() {
   return (
     <footer className="bg-ovye-footer text-white/90">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-6 px-5 py-8 sm:gap-y-8 sm:py-14 lg:grid-cols-4">
         {/* Marca y redes (WhatsApp va en Contacto) */}
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <Image src="/img/logo/ovye-logo-blanco.png" alt="Ovye Business Center" width={160} height={65} className="h-12 w-auto" />
           <p className="mt-4 text-sm leading-relaxed">{sitio.descripcionCorta}</p>
           <div className="mt-5 flex gap-3">
@@ -38,10 +38,10 @@ export default function Footer() {
         {/* Espacios */}
         <div>
           <h2 className="text-lg font-semibold text-white">Espacios</h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-2 text-sm">
             {espacios.map((e) => (
               <li key={e.slug}>
-                <Link href={`/espacios/${e.slug}`} className="hover:text-ovye-verde">{e.nombre}</Link>
+                <Link href={`/espacios/${e.slug}`} className="flex min-h-11 items-center hover:text-ovye-verde">{e.nombre}</Link>
               </li>
             ))}
           </ul>
@@ -50,10 +50,10 @@ export default function Footer() {
         {/* Sedes por ciudad */}
         <div>
           <h2 className="text-lg font-semibold text-white">Sedes</h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-2 text-sm">
             {ciudades.map((c) => (
               <li key={c.nombre}>
-                <Link href={c.href} className="flex items-center gap-2 hover:text-ovye-verde">
+                <Link href={c.href} className="flex min-h-11 items-center gap-2 hover:text-ovye-verde">
                   <MapPin className="size-4 shrink-0" />
                   {c.nombre}
                   <span className="text-white/70">({c.total})</span>
@@ -64,21 +64,21 @@ export default function Footer() {
         </div>
 
         {/* Contacto */}
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <h2 className="text-lg font-semibold text-white">Contacto</h2>
-          <ul className="mt-4 space-y-3 text-sm">
+          <ul className="mt-2 space-y-1 text-sm">
             <li>
-              <a href={linkWhatsApp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-ovye-verde">
+              <a href={linkWhatsApp} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 hover:text-ovye-verde">
                 <IconoWhatsApp className="size-4" /> WhatsApp {sitio.whatsapp.mostrar}<span className="sr-only"> (abre en otra pestaña)</span>
               </a>
             </li>
             <li>
-              <a href={`mailto:${sitio.correoGeneral}`} className="flex items-center gap-2 hover:text-ovye-verde">
+              <a href={`mailto:${sitio.correoGeneral}`} className="flex min-h-11 items-center gap-2 hover:text-ovye-verde">
                 <Mail className="size-4" /> {sitio.correoGeneral}
               </a>
             </li>
             {sitio.horario.map((h) => (
-              <li key={h.dias} className="flex justify-between gap-4 border-b border-white/10 pb-1">
+              <li key={h.dias} className="flex justify-between gap-4 whitespace-nowrap border-b border-white/10 py-1">
                 <span>{h.dias}</span>
                 <span className="text-white">{h.horas}</span>
               </li>

@@ -12,7 +12,7 @@ export default function Hero() {
   const { antetitulo, titulo, frase, palabras } = inicio.hero;
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section data-sin-whatsapp className="relative isolate overflow-hidden">
       <Image
         src="/img/espacios/recepcion.jpeg"
         alt=""
@@ -24,7 +24,7 @@ export default function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/60 to-black/80" />
 
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-12 pb-8 text-center text-white sm:pt-14">
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-10 pb-6 text-center text-white sm:pt-14 sm:pb-8">
         <p className="font-semibold uppercase tracking-[0.2em] text-white/90">{antetitulo}</p>
 
         <h1 className="mt-3 text-4xl font-bold leading-tight text-balance sm:text-5xl lg:text-6xl">{titulo}</h1>
@@ -54,21 +54,22 @@ export default function Hero() {
       </div>
 
       {/* Tarjetas con los tres servicios */}
-      <div className="mx-auto grid max-w-6xl gap-4 px-5 pb-12 md:grid-cols-3">
+      {/* En celular: solo icono y nombre, para que la primera pantalla no se alargue */}
+      <div className="mx-auto grid max-w-6xl gap-3 px-5 pb-8 sm:gap-4 sm:pb-12 md:grid-cols-3">
         {inicio.tarjetas.map((t, i) => {
           const Icono = iconos[t.icono];
           return (
             <Link
               key={t.titulo}
               href={t.href}
-              className="group flex items-start gap-4 rounded-xl border border-white/15 bg-white/10 p-5 text-white backdrop-blur-md transition hover:bg-white/20"
+              className="group flex items-center gap-4 rounded-xl border border-white/15 bg-white/10 p-3 text-white backdrop-blur-md transition hover:bg-white/20 sm:items-start sm:p-5"
             >
               <span className={`grid size-12 shrink-0 place-items-center rounded-lg ${i === 1 ? "bg-ovye-azul text-white" : "bg-white text-ovye-azul"}`}>
                 <Icono className="size-6" />
               </span>
               <span>
                 <span className="block font-titulos text-xl font-semibold">{t.titulo}</span>
-                <span className="mt-1 block text-sm text-white/90">{t.texto}</span>
+                <span className="mt-1 hidden text-sm text-white/90 sm:block">{t.texto}</span>
               </span>
             </Link>
           );

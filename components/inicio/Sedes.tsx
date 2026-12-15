@@ -37,8 +37,10 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
     const gap = separacion(el);
     const paso = (el.firstElementChild as HTMLElement).offsetWidth + gap;
     const visibles = Math.max(1, Math.round((el.clientWidth + gap) / paso));
-    const desde = Math.round(el.scrollLeft / paso) + 1;
-    const hasta = Math.min(desde + visibles - 1, lista.length);
+    // Si todas caben (ej. las 5 presenciales en cuadrícula), no hay nada que desplazar
+    const todas = el.scrollWidth <= el.clientWidth + 1;
+    const desde = todas ? 1 : Math.round(el.scrollLeft / paso) + 1;
+    const hasta = todas ? lista.length : Math.min(desde + visibles - 1, lista.length);
     // solo actualiza si cambió, para no volver a dibujar de más
     setVista((v) => (v.desde === desde && v.hasta === hasta ? v : { desde, hasta }));
   };
@@ -64,19 +66,21 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
     pista.current?.scrollTo({ left: 0 });
   };
 
+  // Las 5 presenciales caben en computadora como cuadrícula (3 + 2), sin flechas
+  const enCuadricula = lista.length <= 5;
   const alInicio = vista.desde <= 1;
   const alFinal = vista.hasta >= lista.length;
 
   return (
     <section className="bg-ovye-azul-claro">
-      <div className="mx-auto max-w-6xl px-5 py-20">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:py-20">
         <p className="text-center font-semibold text-ovye-gris">{inicio.ubicaciones.antetitulo}</p>
         <h2 data-aparecer suppressHydrationWarning className="mt-2 text-center text-3xl font-bold text-ovye-azul sm:text-5xl">
           {inicio.ubicaciones.titulo}
         </h2>
 
         {/* aria-pressed le dice al lector de pantalla cuál filtro está activo */}
-        <div role="group" aria-label="Tipo de sede" className="mt-8 flex flex-wrap justify-center gap-3">
+        <div role="group" aria-label="Tipo de sede" className="mt-6 flex sm:mt-8 flex-wrap justify-center gap-3">
           {filtros.map((f) => (
             <button
               key={f.valor}
@@ -93,7 +97,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           ))}
         </div>
 
-        <div data-aparecer suppressHydrationWarning role="region" aria-roledescription="carrusel" aria-label="Sedes" className="relative mt-10">
+        <div data-aparecer suppressHydrationWarning role="region" aria-roledescription="carrusel" aria-label="Sedes" className="relative mt-6 sm:mt-10">
           {/* Flecha izquierda, a un lado de las tarjetas */}
           <button
             onClick={() => mover(-1)}
@@ -108,16 +112,22 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
           <div
             ref={pista}
             onScroll={medir}
-            className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className={`flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+              enCuadricula ? "lg:flex-wrap lg:justify-center lg:overflow-visible" : ""
+            }`}
           >
             {lista.map((s) => (
+              // "relative": así el texto oculto para lectores (sr-only) se queda dentro de la tarjeta
+              // y no ensancha la página cuando la tarjeta está fuera de vista
               <article
                 key={s.slug}
                 // Si el foco llega a una tarjeta escondida (con Tab), el carrusel se mueve hasta ella
                 onFocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" })}
-                className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] 3xl:w-[calc((100%-6rem)/5)]"
+                className={`relative flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:w-[calc((100%-1.5rem)/2)] ${
+                  enCuadricula ? "lg:w-[calc((100%-3rem)/3)] 3xl:w-[calc((100%-6rem)/5)]" : "lg:w-[calc((100%-4.5rem)/4)] 3xl:w-[calc((100%-6rem)/5)]"
+                }`}
               >
-                <div className="relative aspect-[4/3]">
+                <div className="relative aspect-[16/9] sm:aspect-[4/3]">
                   {fotoSede(s) ? (
                     <Image src={fotoSede(s)!} alt="" fill sizes="(min-width: 2560px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   ) : (
@@ -164,7 +174,7 @@ export default function Sedes({ filtroInicial = "presenciales" }: { filtroInicia
         </div>
 
         {/* Contador */}
-        <p aria-live="polite" className="mt-8 text-center text-sm text-ovye-gris">
+        <p aria-live="polite" className="mt-4 text-center sm:mt-8 text-sm text-ovye-gris">
           {vista.desde}–{vista.hasta} de {lista.length}
         </p>
       </div>
