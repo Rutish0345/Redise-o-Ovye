@@ -7,10 +7,14 @@ import AnimarAlScroll from "@/components/layout/AnimarAlScroll";
 export default function LayoutSitio({ children }: LayoutProps<"/">) {
   return (
     <>
+      {/* Primer elemento con Tab: brinca el menú y va directo al contenido */}
+      <a href="#contenido" className="saltar-contenido">Saltar al contenido</a>
       <Header />
-      <main className="flex-1">{children}</main>
+      <main id="contenido" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       <Footer />
-      <BotonWhatsApp />
+      <aside aria-label="Contacto rápido">
+        <BotonWhatsApp />
+      </aside>
       <AnimarAlScroll />
     </>
   );

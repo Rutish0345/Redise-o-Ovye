@@ -2,16 +2,25 @@ import Link from "next/link";
 import { MapPinOff } from "lucide-react";
 
 import { espacios } from "@/data/espacios";
+import type { Metadata } from "next";
+
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+
+// Título propio para que no se confunda con el inicio
+export const metadata: Metadata = {
+  title: "Página no encontrada",
+  robots: { index: false },
+};
 
 // Página para direcciones que no existen.
 // Vive fuera de (sitio), así que agrega el encabezado y el pie por su cuenta
 export default function NoEncontrada() {
   return (
     <>
+      <a href="#contenido" className="saltar-contenido">Saltar al contenido</a>
       <Header />
-      <main className="flex-1">
+      <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
     <section className="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center">
       <span className="grid size-20 place-items-center rounded-3xl bg-ovye-azul-claro text-ovye-azul">
         <MapPinOff className="size-10" strokeWidth={1.5} />

@@ -46,11 +46,12 @@ export default function DirectorioSedes() {
   return (
     <section className="mx-auto max-w-6xl scroll-mt-32 px-5 pb-20">
       {/* Pestañas de ciudad */}
-      <div className="flex flex-wrap gap-3">
+      <div role="group" aria-label="Ciudad" className="flex flex-wrap gap-3">
         {ciudades.map((c) => (
           <button
             key={c.id}
             onClick={() => cambiarCiudad(c.id)}
+            aria-pressed={ciudad === c.id}
             className={`rounded-lg border px-5 py-2.5 font-medium transition ${
               ciudad === c.id
                 ? "border-ovye-azul bg-ovye-azul text-white"
@@ -65,6 +66,7 @@ export default function DirectorioSedes() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-5">
         {/* Lista */}
+        <h2 className="sr-only">Sedes en {actual.nombre}</h2>
         <ul className="space-y-3 lg:col-span-2 lg:max-h-[34rem] lg:overflow-y-auto lg:pr-2">
           {actual.lista.map((s) => {
             const activa = s.slug === elegida.slug;
@@ -72,6 +74,7 @@ export default function DirectorioSedes() {
               <li key={s.slug}>
                 <button
                   onClick={() => setElegida(s)}
+                  aria-pressed={activa}
                   className={`w-full rounded-2xl border p-5 text-left transition ${
                     activa ? "border-ovye-azul bg-ovye-azul-claro" : "border-black/10 bg-white hover:border-ovye-azul"
                   }`}
@@ -94,6 +97,7 @@ export default function DirectorioSedes() {
 
         {/* Mapa de la sede elegida */}
         <div className="flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-white lg:col-span-3">
+          <h2 className="sr-only">Mapa de la sede {elegida.nombre}</h2>
           <iframe
             key={elegida.slug}
             title={`Mapa de la sede ${elegida.nombre}`}
@@ -108,7 +112,7 @@ export default function DirectorioSedes() {
               href={`/sedes/${elegida.slug}`}
               className="inline-flex items-center gap-2 rounded-lg bg-ovye-azul px-5 py-2.5 font-semibold text-white transition hover:bg-ovye-azul-oscuro"
             >
-              Más información <ArrowRight className="size-4" />
+              Ver ubicación <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>

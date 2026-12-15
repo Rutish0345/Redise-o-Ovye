@@ -41,7 +41,7 @@ export default function PaginaContacto() {
                   <span className="grid size-10 place-items-center rounded-xl bg-[#25d366] text-white">
                     <IconoWhatsApp className="size-5" />
                   </span>
-                  {sitio.whatsapp.mostrar}
+                  WhatsApp {sitio.whatsapp.mostrar}<span className="sr-only"> (abre en otra pestaña)</span>
                 </a>
               </li>
               <li>

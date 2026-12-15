@@ -17,7 +17,7 @@ export default function Testimonios() {
             <Quote className="size-10 text-ovye-verde" />
             <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-ovye-negro">{t.texto}</blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-black/10 pt-5">
-              <span className="grid size-11 place-items-center rounded-full bg-ovye-azul font-titulos text-lg font-semibold text-white">
+              <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-ovye-azul font-titulos text-lg font-semibold text-white">
                 {t.nombre[0]}
               </span>
               <span className="font-semibold text-ovye-azul">{t.nombre}</span>

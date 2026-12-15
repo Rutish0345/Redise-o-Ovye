@@ -26,10 +26,10 @@ export default function Footer() {
           <Image src="/img/logo/ovye-logo-blanco.png" alt="Ovye Business Center" width={160} height={65} className="h-12 w-auto" />
           <p className="mt-4 text-sm leading-relaxed">{sitio.descripcionCorta}</p>
           <div className="mt-5 flex gap-3">
-            <a href={sitio.redes.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid size-9 place-items-center rounded-full bg-white/10 hover:bg-ovye-azul">
+            <a href={sitio.redes.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook (abre en otra pestaña)" className="grid size-11 place-items-center rounded-full bg-white/10 hover:bg-ovye-azul">
               <IconoFacebook className="size-4" />
             </a>
-            <a href={sitio.redes.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid size-9 place-items-center rounded-full bg-white/10 hover:bg-ovye-azul">
+            <a href={sitio.redes.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre en otra pestaña)" className="grid size-11 place-items-center rounded-full bg-white/10 hover:bg-ovye-azul">
               <IconoInstagram className="size-4" />
             </a>
           </div>
@@ -69,7 +69,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <a href={linkWhatsApp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-ovye-verde">
-                <IconoWhatsApp className="size-4" /> {sitio.whatsapp.mostrar}
+                <IconoWhatsApp className="size-4" /> WhatsApp {sitio.whatsapp.mostrar}<span className="sr-only"> (abre en otra pestaña)</span>
               </a>
             </li>
             <li>
