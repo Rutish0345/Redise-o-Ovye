@@ -1,37 +1,22 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+
+const SELECTOR = "[data-aparecer], [data-aparecer-grupo]";
 
 // Hace aparecer suavemente los elementos marcados con data-aparecer
 // (o data-aparecer-grupo, para tarjetas en cascada) cuando llegan a la pantalla.
-// Cada elemento se anima una sola vez.
-// Se marca con el atributo data-visible. Como a veces se agrega antes de que React
-// termine de hidratar esa sección, cada elemento animado lleva suppressHydrationWarning
-// para que React no lo marque como error (solo ignora ese atributo, no sus hijos).
+// Cada elemento se anima una sola vez y se marca con el atributo data-visible.
+// Como a veces se marca antes de que React termine de hidratar esa sección, cada
+// elemento animado lleva suppressHydrationWarning (solo ignora ese atributo).
+//
+// Antes se buscaban los elementos al cambiar de página, pero al navegar con un enlace
+// el contenido nuevo llega un momento después y se quedaba invisible. Ahora un
+// MutationObserver avisa cada vez que entra contenido nuevo a la página.
 export default function AnimarAlScroll() {
-  const ruta = usePathname();
-
   useEffect(() => {
     // Si la persona pidió menos movimiento en su sistema, no se anima nada
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const elementos = [...document.querySelectorAll<HTMLElement>("[data-aparecer], [data-aparecer-grupo]")].filter(
-      (el) => !el.hasAttribute("data-visible")
-    );
-
-    // Lo que ya está en pantalla al cargar se muestra directo, sin parpadeo
-    const alto = window.innerHeight;
-    const pendientes = elementos.filter((el) => {
-      const arriba = el.getBoundingClientRect().top;
-      if (arriba < alto * 0.9) {
-        el.setAttribute("data-visible", "");
-        return false;
-      }
-      return true;
-    });
-
-    document.documentElement.classList.add("animar");
 
     const observador = new IntersectionObserver(
       (entradas) => {
@@ -44,10 +29,40 @@ export default function AnimarAlScroll() {
       },
       { rootMargin: "0px 0px -10% 0px" }
     );
-    pendientes.forEach((el) => observador.observe(el));
 
-    return () => observador.disconnect();
-  }, [ruta]);
+    // Lo que ya está en pantalla se muestra directo; lo de abajo espera a que se llegue a él
+    const registrar = (el: Element) => {
+      if (el.hasAttribute("data-visible")) return;
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        el.setAttribute("data-visible", "");
+      } else {
+        observador.observe(el);
+      }
+    };
+
+    const revisar = (raiz: ParentNode) => {
+      if (raiz instanceof Element && raiz.matches(SELECTOR)) registrar(raiz);
+      raiz.querySelectorAll(SELECTOR).forEach(registrar);
+    };
+
+    revisar(document);
+    document.documentElement.classList.add("animar");
+
+    // Cada vez que entra contenido nuevo (otra página, una pestaña, un filtro)
+    const cambios = new MutationObserver((lista) => {
+      for (const cambio of lista) {
+        cambio.addedNodes.forEach((nodo) => {
+          if (nodo instanceof Element) revisar(nodo);
+        });
+      }
+    });
+    cambios.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      cambios.disconnect();
+      observador.disconnect();
+    };
+  }, []);
 
   return null;
 }
