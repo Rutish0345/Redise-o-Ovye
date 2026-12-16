@@ -1,17 +1,13 @@
-// Datos legales de la empresa. Los que dicen PENDIENTE los tiene que dar Ovye;
-// en cuanto se llenen, el aviso deja de mostrar el recuadro de "borrador".
-
-export const PENDIENTE = "PENDIENTE";
+// Datos del aviso de privacidad. Por indicación de quien revisa el proyecto, el aviso
+// es general: identifica a la empresa por su nombre comercial y sus ciudades, sin
+// razón social ni domicilio exacto.
 
 export const legal = {
-  // Nombre de la empresa ante el SAT (ej. "Ovye Business Center, S.A. de C.V.")
-  razonSocial: PENDIENTE,
-  // Domicilio para oír y recibir notificaciones
-  domicilio: PENDIENTE,
+  // Cómo se identifica al responsable de los datos
+  responsable: "Ovye Business Center",
+  ubicacion: "Monterrey, Nuevo León, y la Ciudad de México",
   // Correo donde se reciben las solicitudes sobre datos personales
   correoDatos: "asesoria@ovye.com.mx",
   // Fecha de la última versión del aviso (cambiarla cada vez que se modifique)
-  actualizado: "14 de diciembre de 2026",
+  actualizado: "15 de diciembre de 2026",
 };
-
-export const avisoEsBorrador = Object.values(legal).includes(PENDIENTE);
