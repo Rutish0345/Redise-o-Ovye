@@ -39,8 +39,7 @@ const politicaContenido = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  // Supabase para el panel de administración
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  "connect-src 'self'",
   // mapas de Google en las sedes
   "frame-src https://www.google.com https://maps.google.com",
   "frame-ancestors 'self'",
