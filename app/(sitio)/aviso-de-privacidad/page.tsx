@@ -2,24 +2,15 @@ import type { Metadata } from "next";
 
 import { metaDePagina } from "@/lib/seo";
 import Link from "next/link";
-import { ChevronRight, TriangleAlert } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
-import { sitio } from "@/data/sitio";
-import { legal, avisoEsBorrador, PENDIENTE } from "@/data/legal";
+import { legal } from "@/data/legal";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad",
   description: "Cómo trata Ovye Business Center los datos personales que nos compartes por el sitio, WhatsApp, teléfono o correo.",
   ...metaDePagina("/aviso-de-privacidad"),
 };
-
-// Muestra el dato o un aviso visible de que falta
-function Dato({ valor }: { valor: string }) {
-  if (valor === PENDIENTE) {
-    return <mark className="rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-900">[pendiente]</mark>;
-  }
-  return <>{valor}</>;
-}
 
 // Aviso de privacidad integral. Sigue el contenido mínimo del artículo 15 de la
 // Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025).
@@ -35,20 +26,13 @@ export default function AvisoPrivacidad() {
       <h1 className="mt-6 text-4xl font-bold text-ovye-azul">Aviso de privacidad</h1>
       <p className="mt-2 text-sm text-ovye-gris">Última actualización: {legal.actualizado}</p>
 
-      {avisoEsBorrador && (
-        <p className="mt-6 flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-          <TriangleAlert className="size-5 shrink-0" />
-          Borrador en revisión: faltan datos de la empresa que debe confirmar {sitio.nombre}.
-        </p>
-      )}
 
       <div className="mt-10 space-y-10 leading-relaxed text-ovye-gris [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ovye-negro [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_ul]:space-y-1.5">
         <section>
           <h2>1. Quién es responsable de tus datos</h2>
           <p>
-            <Dato valor={legal.razonSocial} />, que opera con el nombre comercial {sitio.nombre}, con domicilio en{" "}
-            <Dato valor={legal.domicilio} />, es responsable del tratamiento de los datos personales que nos
-            proporcionas.
+            {legal.responsable}, centro de negocios con sedes en {legal.ubicacion}, es responsable del
+            tratamiento de los datos personales que nos proporcionas.
           </p>
         </section>
 
